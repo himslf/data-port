@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="acid">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#060609" />
+  <meta name="description" content="Interactive Data & SQL Analytics Portfolio by HIMSLF — Live in-browser SQLite workspace, schema constellation, and modular analytics tracks." />
+  <title>DATA // HIMSLF</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23060609'/%3E%3Crect x='2' y='2' width='60' height='60' rx='10' fill='none' stroke='%239d4edd' stroke-width='2.5'/%3E%3Ccircle cx='32' cy='32' r='13' fill='none' stroke='%23ccff00' stroke-width='2.5'/%3E%3Ccircle cx='32' cy='32' r='3.5' fill='%23f4f4f6'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./src/styles/main.css" />
+</head>
+<body>
+  <!-- Quiet atmospheric frame around the workspace -->
+  <div class="ambient-aura" aria-hidden="true"></div>
+  <div class="ambient-grid" aria-hidden="true"></div>
+
+  <!-- Precision Data-Aware Optical Reticle Cursor (Desktop only; retreats over text/tables) -->
+  <div id="optical-reticle" aria-hidden="true">
+    <span class="reticle-ring"></span>
+    <span class="reticle-dot"></span>
+    <span class="reticle-label" id="reticle-label"></span>
+  </div>
+
+  <!-- Top Navigation & Modular Track Shell -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand-cluster">
+        <a href="https://himslf.com" class="brand-parent" target="_blank" rel="noopener" data-scramble="HIMSLF" data-cursor="HIMSLF.COM">HIMSLF</a>
+        <span class="brand-sep" aria-hidden="true">/</span>
+        <span class="brand-current">DATA</span>
+      </div>
+
+      <nav class="track-nav" id="track-nav" aria-label="Portfolio disciplines"></nav>
+
+      <div class="header-controls">
+        <div class="engine-pill" id="engine-status" title="In-browser SQLite WebAssembly engine">
+          <span class="status-dot"></span>
+          <span class="engine-status-text">Loading SQLite…</span>
+        </div>
+
+        <div class="theme-switcher" role="group" aria-label="Color theme">
+          <button type="button" class="theme-btn" data-theme-choice="acid" data-cursor="THEME // ACID">Acid</button>
+          <button type="button" class="theme-btn" data-theme-choice="ultraviolet" data-cursor="THEME // UV">UV</button>
+          <button type="button" class="theme-btn" data-theme-choice="paper" data-cursor="THEME // PAPER">Paper</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-shell">
+    <!-- ==================== ACTIVE TRACK: 01 // SQL ==================== -->
+    <section id="track-sql-view" class="track-view">
+      <!-- Compact, Calm Project Context Strip -->
+      <div class="project-hero">
+        <div class="project-hero-left">
+          <div class="eyebrow-row">
+            <span class="project-pill">PROJECT 01 · LIVE ENGINE</span>
+            <span class="project-subpill">LuxOptics Retail · SQLite WASM</span>
+          </div>
+          <h1 class="page-title">
+            SQL Analytics <span class="serif-italic">Workbench</span>
+          </h1>
+          <p class="page-lead">
+            A live, read-only relational database running locally in your browser. Explore Foundations through pattern matching, click parameter pills to watch queries rewrite in real time, or run your own SQL directly.
+          </p>
+        </div>
+
+        <dl class="telemetry-strip" aria-label="Dataset summary">
+          <div class="telemetry-item">
+            <dt>Tables</dt>
+            <dd>11</dd>
+          </div>
+          <div class="telemetry-item">
+            <dt>Records</dt>
+            <dd>8,768</dd>
+          </div>
+          <div class="telemetry-item">
+            <dt>Locations</dt>
+            <dd>24</dd>
+          </div>
+          <div class="telemetry-item">
+            <dt>Footprint</dt>
+            <dd id="stat-db-size">424 KB</dd>
+          </div>
+        </dl>
+      </div>
+
+      <!-- Focal Dial: Progression Stage Tabs -->
+      <div class="stage-bar" id="stage-bar" role="tablist" aria-label="SQL progression stages"></div>
+
+      <!-- Main Studio Split: Query Library Rail + Calm SQL & Results Sanctuary -->
+      <div class="studio-grid">
+        <!-- Left Rail: Curated Queries for Current Stage -->
+        <aside class="query-rail" aria-label="Query library">
+          <div class="rail-header">
+            <span class="rail-title" id="rail-stage-title">01 · Foundations</span>
+            <span class="rail-count" id="rail-query-count">6 queries</span>
+          </div>
+          <div class="query-list" id="query-list"></div>
+        </aside>
+
+        <!-- Right Main Stage: Calm SQL Editor + Live Results -->
+        <div class="sql-sanctuary">
+          <!-- Context & Reactive Parameter Controls -->
+          <div class="query-brief">
+            <div class="brief-top">
+              <div class="brief-meta">
+                <span class="brief-code" id="active-query-code">01.1</span>
+                <h2 class="brief-title" id="active-query-title">Store Footprint by Tier</h2>
+              </div>
+              <div class="concept-tags" id="active-concept-tags"></div>
+            </div>
+            <p class="brief-question" id="active-query-question"></p>
+            <p class="brief-note" id="active-query-note"></p>
+
+            <!-- Live Parameter Controls (shown when the active query has interactive parameters) -->
+            <div class="param-bar" id="param-bar" hidden></div>
+          </div>
+
+          <!-- Distraction-Free SQL Editor -->
+          <div class="editor-card" id="editor-card">
+            <div class="editor-toolbar">
+              <div class="editor-toolbar-left">
+                <span class="toolbar-label">SQL EDITOR</span>
+                <div class="touched-tables" id="touched-tables"></div>
+              </div>
+              <div class="editor-actions">
+                <button type="button" class="btn-ghost" id="btn-reset" data-cursor="RESET SQL">Reset</button>
+                <button type="button" class="btn-ghost" id="btn-copy" data-cursor="COPY SQL">Copy</button>
+                <button type="button" class="btn-primary" id="btn-run" data-cursor="EXEC ⌘↵">
+                  Run Query <kbd>⌘↵</kbd>
+                </button>
+              </div>
+            </div>
+
+            <div class="editor-surface" data-cursor-native>
+              <div class="line-numbers" id="line-numbers" aria-hidden="true">1</div>
+              <div class="code-stack">
+                <pre class="code-highlight" id="code-highlight" aria-hidden="true"></pre>
+                <textarea
+                  id="sql-input"
+                  class="code-input"
+                  spellcheck="false"
+                  autocomplete="off"
+                  autocapitalize="off"
+                  aria-label="SQL query editor"
+                ></textarea>
+              </div>
+            </div>
+          </div>
+
+          <!-- Crisp Tabular Results Grid -->
+          <div class="results-card">
+            <div class="results-toolbar">
+              <div class="results-meta" id="results-meta">Ready to execute</div>
+              <div class="results-controls">
+                <input
+                  type="search"
+                  id="results-filter"
+                  class="results-search"
+                  placeholder="Filter rows…"
+                  aria-label="Filter query result rows"
+                  data-cursor-native
+                />
+                <button type="button" class="btn-ghost" id="btn-export-csv" data-cursor="EXPORT CSV">
+                  Export CSV
+                </button>
+              </div>
+            </div>
+
+            <div class="results-body" id="results-body" data-cursor-native>
+              <div class="results-placeholder">Initializing live LuxOptics database…</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Schema Constellation (Calm Spatial Layer Below the SQL) -->
+      <section class="schema-section" aria-label="Interactive LuxOptics database schema">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">RELATIONAL MAP · LIVE SYNC</span>
+            <h3 class="section-title">LuxOptics Schema Constellation</h3>
+            <p class="section-sub">
+              Tables referenced by your active query illuminate automatically. Click any node to inspect columns, keys, and live rows.
+            </p>
+          </div>
+          <div class="schema-legend">
+            <span class="legend-item"><span class="legend-dot is-active"></span> Active in query</span>
+            <span class="legend-item"><span class="legend-dot is-selected"></span> Inspected</span>
+          </div>
+        </div>
+
+        <div class="schema-layout">
+          <div class="schema-canvas-wrap">
+            <svg
+              id="schema-svg"
+              class="schema-svg"
+              viewBox="0 0 920 360"
+              preserveAspectRatio="xMidYMid meet"
+              role="img"
+              aria-label="Interactive 11-table LuxOptics schema graph"
+            ></svg>
+          </div>
+          <aside class="schema-inspector" id="schema-inspector" aria-live="polite"></aside>
+        </div>
+      </section>
+    </section>
+
+    <!-- ==================== QUEUED TRACKS ROADMAP VIEW ==================== -->
+    <section id="track-roadmap-view" class="track-view" hidden>
+      <div class="roadmap-panel" id="roadmap-panel"></div>
+    </section>
+  </main>
+
+  <!-- Minimal Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-left">
+        <span class="footer-mark">DATA.HIMSLF.COM</span>
+        <span class="footer-sep">·</span>
+        <span class="footer-note">LuxOptics synthetic training dataset · Client-side SQLite WASM</span>
+      </div>
+      <div class="footer-right">
+        <button type="button" class="footer-toggle" id="btn-reticle-toggle" data-cursor="TOGGLE RETICLE">
+          Reticle: ON
+        </button>
+        <a href="https://himslf.com" target="_blank" rel="noopener" data-cursor="HIMSLF.COM">himslf.com</a>
+        <a href="https://swia.himslf.com" target="_blank" rel="noopener" data-cursor="SWIA">swia</a>
+        <a href="https://github.com/himslf/data-port" target="_blank" rel="noopener" data-cursor="GITHUB REPO">github</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./vendor/sql-wasm.js"></script>
+  <script type="module" src="./src/app.js"></script>
+</body>
+</html>
