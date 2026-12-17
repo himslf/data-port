@@ -6,7 +6,7 @@
 import { LUXOPTICS_SCHEMA } from '../data/luxoptics-schema.js';
 
 const TABLE_NAMES = Object.keys(LUXOPTICS_SCHEMA);
-const BLOCKED_PATTERN = /\\b(ATTACH|DETACH|VACUUM|BEGIN|COMMIT|ROLLBACK|SAVEPOINT|RELEASE|PRAGMA|LOAD_EXTENSION)\\b/i;
+const BLOCKED_PATTERN = /\b(ATTACH|DETACH|VACUUM|BEGIN|COMMIT|ROLLBACK|SAVEPOINT|RELEASE|PRAGMA|LOAD_EXTENSION)\b/i;
 
 export class SqliteRunner {
   constructor() {
@@ -111,7 +111,7 @@ export class SqliteRunner {
         changedRows: Math.max(0, afterRows - beforeRows),
         elapsedMs,
         tables: this.extractTables(sql),
-        statementType: /^\\s*(SELECT|WITH)\\b/i.test(cleaned) ? 'read' : 'write'
+        statementType: /^\s*(SELECT|WITH)\b/i.test(cleaned) ? 'read' : 'write'
       };
     } catch (err) {
       try {
