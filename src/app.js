@@ -2,6 +2,8 @@
  * data.himslf.com — Main Application Controller
  */
 import { PORTFOLIO_TRACKS } from './data/modules.js';
+import { EXCEL_CURRICULUM } from './data/excel-curriculum.js';
+import { SERVICENOW_CURRICULUM } from './data/servicenow-curriculum.js';
 import { SQL_STAGES, LUXOPTICS_QUERIES } from './data/luxoptics-queries.js';
 import { SqliteRunner, exportRowsToCsv } from './engine/sqlite-runner.js';
 import { highlightSql } from './components/sql-highlight.js';
@@ -44,6 +46,8 @@ const dom = {
   trackSqlView: document.getElementById('track-sql-view'),
   trackRoadmapView: document.getElementById('track-roadmap-view'),
   roadmapPanel: document.getElementById('roadmap-panel'),
+  btnResetSeed: document.getElementById('btn-reset-seed'),
+  btnExportDatabase: document.getElementById('btn-export-database'),
   engineStatus: document.getElementById('engine-status'),
   statDbSize: document.getElementById('stat-db-size'),
   stageBar: document.getElementById('stage-bar'),
@@ -164,6 +168,77 @@ function renderTrackNav() {
   });
 }
 
+function escapeHtml(value) {
+  return String(value ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+function renderCurriculum(track, curriculum) {
+  const stats = (curriculum.stats || []).map(([value, label]) => `
+    <div class="curriculum-stat"><strong>${escapeHtml(value)}</strong><span>${escapeHtml(label)}</span></div>`).join('');
+  const sections = curriculum.sections.map((section, index) => `
+    <details class="curriculum-lesson" ${index === 0 ? 'open' : ''}>
+      <summary>
+        <span class="lesson-index">${String(index + 1).padStart(2, '0')}</span>
+        <span class="lesson-heading"><strong>${escapeHtml(section.title)}</strong><small>${escapeHtml(section.level || '')}</small></span>
+        <span class="lesson-weight">${escapeHtml(section.weight || '')}</span>
+      </summary>
+      <div class="lesson-content">
+        <p>${escapeHtml(section.body)}</p>
+        <ul>${(section.bullets || []).map(item => `<li>${escapeHtml(item)}</li>`).join('')}</ul>
+        ${section.example ? `<div class="lesson-example"><span>WORKED EXAMPLE</span><pre>${escapeHtml(section.example)}</pre></div>` : ''}
+        ${section.tip ? `<div class="lesson-tip"><strong>Practical note</strong><p>${escapeHtml(section.tip)}</p></div>` : ''}
+      </div>
+    </details>`).join('');
+  const glossary = (curriculum.glossary || []).map(([term, definition]) => `
+    <tr><th>${escapeHtml(term)}</th><td>${escapeHtml(definition)}</td></tr>`).join('');
+  const comparisons = (curriculum.comparisons || []).map(([name, where, use]) => `
+    <tr><th>${escapeHtml(name)}</th><td>${escapeHtml(where)}</td><td>${escapeHtml(use)}</td></tr>`).join('');
+  const quiz = (curriculum.practice || []).map((item, index) => `
+    <details class="curriculum-quiz">
+      <summary><span>CHECK ${String(index + 1).padStart(2, '0')}</span>${escapeHtml(item.q)}</summary>
+      <ol type="A">${item.options.map((option, optionIndex) => `<li class="${optionIndex === item.answer ? 'correct-option' : ''}">${escapeHtml(option)}</li>`).join('')}</ol>
+      <div class="quiz-answer"><strong>Correct answer: ${String.fromCharCode(65 + item.answer)}</strong><p>${escapeHtml(item.why)}</p></div>
+    </details>`).join('');
+  const official = (curriculum.official || []).map(([label, url]) => `
+    <a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(label)} ↗</a>`).join('');
+  const notice = curriculum.notice ? `<div class="curriculum-notice">${escapeHtml(curriculum.notice)}</div>` : '';
+
+  dom.roadmapPanel.innerHTML = `
+    <div class="curriculum-shell">
+      <div class="curriculum-hero">
+        <span class="roadmap-kicker">${escapeHtml(curriculum.eyebrow)}</span>
+        <h2 class="roadmap-title">${escapeHtml(curriculum.title)}</h2>
+        <p class="roadmap-desc">${escapeHtml(curriculum.intro)}</p>
+        <div class="curriculum-stats">${stats}</div>
+        ${notice}
+      </div>
+      <div class="curriculum-layout">
+        <div class="curriculum-main">
+          <div class="curriculum-section-head"><span>LEARNING PATH</span><small>Open each lesson to study the concepts, examples, and practical notes.</small></div>
+          ${sections}
+          ${comparisons ? `<section class="curriculum-reference"><div class="curriculum-section-head"><span>ADMINISTRATOR TOOL COMPARISON</span></div><div class="curriculum-table-wrap"><table class="curriculum-table"><thead><tr><th>Tool</th><th>Where / purpose</th><th>Best-fit use</th></tr></thead><tbody>${comparisons}</tbody></table></div></section>` : ''}
+          <section class="curriculum-reference"><div class="curriculum-section-head"><span>KNOWLEDGE CHECK</span><small>Try to answer before opening the explanation.</small></div>${quiz}</section>
+        </div>
+        <aside class="curriculum-side">
+          <section class="curriculum-reference"><div class="curriculum-section-head"><span>QUICK GLOSSARY</span></div><div class="curriculum-table-wrap"><table class="curriculum-table glossary-table"><tbody>${glossary}</tbody></table></div></section>
+          ${official ? `<section class="curriculum-reference official-links"><div class="curriculum-section-head"><span>OFFICIAL RESOURCES</span></div>${official}</section>` : ''}
+          <button type="button" class="btn-primary curriculum-back" id="btn-back-sql">← Return to SQL Workbench</button>
+        </aside>
+      </div>
+    </div>`;
+
+  dom.roadmapPanel.querySelector('#btn-back-sql')?.addEventListener('click', () => {
+    state.activeTrack = 'sql';
+    renderTrackNav();
+    renderActiveTrackView();
+  });
+}
+
 function renderActiveTrackView() {
   const track = PORTFOLIO_TRACKS.find((t) => t.id === state.activeTrack);
   if (!track || track.id === 'sql') {
@@ -175,20 +250,26 @@ function renderActiveTrackView() {
   dom.trackSqlView.hidden = true;
   dom.trackRoadmapView.hidden = false;
 
+  const curriculum = track.id === 'excel'
+    ? EXCEL_CURRICULUM
+    : track.id === 'servicenow'
+      ? SERVICENOW_CURRICULUM
+      : null;
+  if (curriculum) {
+    renderCurriculum(track, curriculum);
+    return;
+  }
+
   const deliverables = (track.plannedDeliverables || [])
-    .map((item) => `<li><span class="roadmap-bullet"></span><span>${item}</span></li>`)
+    .map((item) => `<li><span class="roadmap-bullet"></span><span>${escapeHtml(item)}</span></li>`)
     .join('');
 
   dom.roadmapPanel.innerHTML = `
-    <span class="roadmap-kicker">MODULE ${track.index} · QUEUED TRACK</span>
-    <h2 class="roadmap-title">${track.label}</h2>
-    <p class="roadmap-desc">${track.description}</p>
+    <span class="roadmap-kicker">MODULE ${track.index} · ROADMAP</span>
+    <h2 class="roadmap-title">${escapeHtml(track.label)}</h2>
+    <p class="roadmap-desc">${escapeHtml(track.description)}</p>
     ${deliverables ? `<ul class="roadmap-list">${deliverables}</ul>` : ''}
-    <div>
-      <button type="button" class="btn-primary" id="btn-back-sql" data-cursor="RETURN // SQL">
-        ← Return to Live SQL Workbench
-      </button>
-    </div>
+    <button type="button" class="btn-primary" id="btn-back-sql">← Return to SQL Workbench</button>
   `;
 
   dom.roadmapPanel.querySelector('#btn-back-sql')?.addEventListener('click', () => {
@@ -542,6 +623,13 @@ function renderResults() {
       ? ` (filtered from ${res.rowCount.toLocaleString()})`
       : '';
 
+  if (res.statementType === 'write' && !res.columns.length) {
+    const changed = Number(res.changedRows || 0);
+    dom.resultsMeta.textContent = `Write complete · ${changed.toLocaleString()} ${changed === 1 ? 'row' : 'rows'} changed · ${ms} ms`;
+    dom.resultsBody.innerHTML = `<div class="results-write-success"><strong>Statement executed successfully.</strong><span>${changed ? `${changed.toLocaleString()} row(s) affected.` : 'The statement completed. DDL statements may not report affected rows.'}</span><small>Changes exist only in this browser session until you export the database.</small></div>`;
+    return;
+  }
+
   dom.resultsMeta.textContent = `${rows.length.toLocaleString()} ${rows.length === 1 ? 'row' : 'rows'}${filterNote} · ${res.columns.length} cols · ${ms} ms`;
 
   if (!rows.length) {
@@ -629,6 +717,37 @@ function wireEditorEvents() {
   });
 
   dom.btnRun.addEventListener('click', runCurrentQuery);
+
+  dom.btnResetSeed?.addEventListener('click', () => {
+    if (!runner.ready) return;
+    if (!window.confirm('Restore the original LuxOptics seed database? All unexported changes in this browser session will be lost.')) return;
+    try {
+      runner.reset();
+      state.rowFilter = '';
+      dom.resultsFilter.value = '';
+      runCurrentQuery();
+      dom.resultsMeta.textContent = 'Seed database restored · original LuxOptics data loaded';
+    } catch (err) {
+      dom.resultsBody.innerHTML = `<div class="results-error">${escapeHtml(err.message)}</div>`;
+    }
+  });
+
+  dom.btnExportDatabase?.addEventListener('click', () => {
+    try {
+      const bytes = runner.exportDatabase();
+      const blob = new Blob([bytes], { type: 'application/x-sqlite3' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = 'LuxOptics-session-backup.sqlite';
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    } catch (err) {
+      dom.resultsMeta.textContent = `Database export failed: ${err.message}`;
+    }
+  });
 
   dom.btnReset.addEventListener('click', () => {
     const query = getActiveQuery();
