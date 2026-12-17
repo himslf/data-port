@@ -6,7 +6,7 @@
 import { LUXOPTICS_SCHEMA } from '../data/luxoptics-schema.js';
 
 const TABLE_NAMES = Object.keys(LUXOPTICS_SCHEMA);
-const BLOCKED_PATTERN = /\b(ATTACH|DETACH|VACUUM|BEGIN|COMMIT|ROLLBACK|SAVEPOINT|RELEASE|PRAGMA|LOAD_EXTENSION)\b/i;
+const BLOCKED_PATTERN = /\b(ATTACH|DETACH|VACUUM|BEGIN|COMMIT|END|ROLLBACK|SAVEPOINT|RELEASE|PRAGMA|LOAD_EXTENSION)\b/i;
 
 export class SqliteRunner {
   constructor() {
@@ -90,7 +90,7 @@ export class SqliteRunner {
     if (BLOCKED_PATTERN.test(policySql)) {
       return {
         ok: false,
-        error: 'This workbench reserves transaction control and connection-level commands (ATTACH, DETACH, VACUUM, BEGIN/COMMIT/ROLLBACK, SAVEPOINT, PRAGMA, and extension loading). INSERT, UPDATE, DELETE, CREATE, ALTER, and DROP are available in your isolated browser database.'
+        error: 'This workbench reserves transaction control and connection-level commands (ATTACH, DETACH, VACUUM, BEGIN/COMMIT/END/ROLLBACK, SAVEPOINT, PRAGMA, and extension loading). INSERT, UPDATE, DELETE, CREATE, ALTER, and DROP are available in your isolated browser database.'
       };
     }
 
