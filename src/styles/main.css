@@ -1717,3 +1717,484 @@ button {
     animation-duration: 0.01ms !important;
   }
 }
+
+
+/* ==========================================================================
+   EXPANDED LEARNING TRACKS — EXCEL & SERVICENOW
+   ========================================================================== */
+
+.curriculum-shell {
+  width: 100%;
+  padding: clamp(18px, 3vw, 34px);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+}
+
+.curriculum-hero {
+  max-width: 980px;
+  margin-bottom: 28px;
+}
+
+.curriculum-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 22px;
+}
+
+.curriculum-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 13px 15px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--bg-subtle);
+}
+
+.curriculum-stat strong {
+  color: var(--accent);
+  font-family: var(--font-display);
+  font-size: 25px;
+  line-height: 1;
+}
+
+.curriculum-stat span {
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+
+.curriculum-notice {
+  margin-top: 18px;
+  padding: 13px 15px;
+  border-left: 3px solid var(--secondary);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  background: var(--secondary-soft);
+  color: var(--ink-soft);
+  font-size: 13px;
+  line-height: 1.65;
+}
+
+.curriculum-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(260px, 340px);
+  align-items: start;
+  gap: 22px;
+}
+
+.curriculum-main,
+.curriculum-side {
+  min-width: 0;
+}
+
+.curriculum-section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 25px 0 11px;
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .11em;
+}
+
+.curriculum-section-head small {
+  color: var(--muted);
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-align: right;
+}
+
+.curriculum-lesson {
+  margin: 9px 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--surface-solid);
+}
+
+.curriculum-lesson[open] {
+  border-color: var(--line-strong);
+}
+
+.curriculum-lesson > summary {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 66px;
+  padding: 12px 15px;
+  cursor: pointer;
+  list-style: none;
+}
+
+.curriculum-lesson > summary::-webkit-details-marker,
+.curriculum-quiz > summary::-webkit-details-marker {
+  display: none;
+}
+
+.lesson-index {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  flex: 0 0 32px;
+  border: 1px solid var(--accent-border);
+  border-radius: 8px;
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: 11px;
+}
+
+.lesson-heading {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.lesson-heading strong {
+  color: var(--ink);
+  font-size: 14px;
+  line-height: 1.35;
+}
+
+.lesson-heading small,
+.lesson-weight {
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: .04em;
+}
+
+.lesson-weight {
+  text-align: right;
+}
+
+.curriculum-lesson > summary::after,
+.curriculum-quiz > summary::after {
+  content: "+";
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: 19px;
+}
+
+.curriculum-lesson[open] > summary::after,
+.curriculum-quiz[open] > summary::after {
+  content: "−";
+}
+
+.lesson-content {
+  padding: 0 18px 18px 59px;
+  color: var(--ink-soft);
+  font-size: 13px;
+  line-height: 1.72;
+}
+
+.lesson-content > p {
+  margin: 0 0 12px;
+  color: var(--ink);
+}
+
+.lesson-content ul {
+  display: grid;
+  gap: 8px;
+  padding-left: 18px;
+  margin: 0;
+}
+
+.lesson-content li::marker {
+  color: var(--accent);
+}
+
+.lesson-example {
+  margin-top: 15px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--bg-subtle);
+}
+
+.lesson-example > span {
+  display: block;
+  padding: 8px 11px 0;
+  color: var(--secondary);
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: .12em;
+}
+
+.lesson-example pre {
+  overflow-x: auto;
+  padding: 9px 11px 12px;
+  margin: 0;
+  color: var(--ink-soft);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  line-height: 1.65;
+  white-space: pre-wrap;
+}
+
+.lesson-tip {
+  margin-top: 13px;
+  padding: 11px 13px;
+  border-left: 2px solid var(--accent);
+  background: var(--accent-soft);
+}
+
+.lesson-tip strong {
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+}
+
+.lesson-tip p {
+  margin: 4px 0 0;
+}
+
+.curriculum-reference {
+  min-width: 0;
+  margin-top: 18px;
+  padding: 0 15px 15px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--surface-solid);
+}
+
+.curriculum-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.curriculum-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+  line-height: 1.55;
+}
+
+.curriculum-table th,
+.curriculum-table td {
+  padding: 9px 10px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+
+.curriculum-table thead th {
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  text-transform: uppercase;
+}
+
+.curriculum-table tbody th {
+  width: 34%;
+  color: var(--ink);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.curriculum-table td {
+  color: var(--ink-soft);
+}
+
+.curriculum-table tr:last-child th,
+.curriculum-table tr:last-child td {
+  border-bottom: 0;
+}
+
+.glossary-table tbody th {
+  width: 42%;
+  white-space: normal;
+}
+
+.curriculum-quiz {
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+}
+
+.curriculum-quiz > summary {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  color: var(--ink);
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.5;
+  list-style: none;
+}
+
+.curriculum-quiz > summary span {
+  flex: 0 0 auto;
+  color: var(--secondary);
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: .08em;
+}
+
+.curriculum-quiz > summary::after {
+  margin-left: auto;
+}
+
+.curriculum-quiz ol {
+  display: grid;
+  gap: 5px;
+  padding-left: 25px;
+  color: var(--ink-soft);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.curriculum-quiz .correct-option {
+  color: var(--accent);
+}
+
+.quiz-answer {
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--accent-soft);
+  color: var(--ink-soft);
+  font-size: 12px;
+}
+
+.quiz-answer strong {
+  color: var(--accent);
+}
+
+.quiz-answer p {
+  margin: 4px 0 0;
+}
+
+.official-links {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-bottom: 16px;
+}
+
+.official-links a {
+  color: var(--ink-soft);
+  font-size: 12px;
+  line-height: 1.5;
+  text-decoration: none;
+}
+
+.official-links a:hover {
+  color: var(--accent);
+}
+
+.curriculum-back {
+  width: 100%;
+  justify-content: center;
+  margin-top: 15px;
+  padding: 11px 14px;
+}
+
+.results-write-success {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 24px 18px;
+  color: var(--ink-soft);
+  font-size: 13px;
+}
+
+.results-write-success strong {
+  color: var(--accent);
+  font-size: 14px;
+}
+
+.results-write-success small {
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+@media (max-width: 900px) {
+  .curriculum-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .curriculum-side {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    gap: 12px;
+  }
+
+  .curriculum-side .curriculum-back {
+    grid-column: 1 / -1;
+    margin-top: 0;
+  }
+}
+
+@media (max-width: 600px) {
+  .curriculum-shell {
+    padding: 14px;
+  }
+
+  .curriculum-stats {
+    gap: 6px;
+  }
+
+  .curriculum-stat {
+    padding: 10px;
+  }
+
+  .curriculum-stat strong {
+    font-size: 20px;
+  }
+
+  .curriculum-stat span {
+    font-size: 8px;
+  }
+
+  .curriculum-side {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .curriculum-side > * {
+    width: 100%;
+  }
+
+  .curriculum-lesson > summary {
+    gap: 8px;
+    padding: 10px;
+  }
+
+  .lesson-content {
+    padding: 0 12px 15px;
+  }
+
+  .lesson-weight {
+    display: none;
+  }
+
+  .curriculum-section-head {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .curriculum-section-head small {
+    text-align: left;
+  }
+
+  .results-controls {
+    flex-wrap: wrap;
+  }
+}
