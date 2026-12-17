@@ -2228,3 +2228,195 @@ button {
     gap: 5px;
   }
 }
+
+
+/* ==========================================================================
+   LUXO BUSINESS SYSTEMS LAUNCHPAD
+   ========================================================================== */
+
+.luxo-launch {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(230px, .75fr);
+  align-items: center;
+  gap: clamp(18px, 3vw, 34px);
+  margin: 0 0 24px;
+  padding: clamp(18px, 2.7vw, 28px);
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--secondary) 42%, var(--line));
+  border-radius: var(--radius-lg);
+  background:
+    radial-gradient(ellipse at 88% 0%, color-mix(in srgb, var(--secondary) 13%, transparent), transparent 48%),
+    linear-gradient(115deg, var(--surface) 0%, var(--bg-subtle) 100%);
+}
+
+.luxo-launch::after {
+  content: "LUXO";
+  position: absolute;
+  right: 30%;
+  bottom: -28px;
+  color: color-mix(in srgb, var(--ink) 3%, transparent);
+  font-family: var(--font-display);
+  font-size: clamp(76px, 13vw, 150px);
+  font-weight: 800;
+  letter-spacing: -.08em;
+  line-height: 1;
+  pointer-events: none;
+}
+
+.luxo-launch-copy,
+.luxo-launch-action {
+  position: relative;
+  z-index: 1;
+}
+
+.luxo-launch-kicker {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--secondary);
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: .13em;
+}
+
+.luxo-launch-pulse {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--secondary);
+  box-shadow: 0 0 10px var(--secondary);
+}
+
+.luxo-launch h2 {
+  margin: 11px 0 7px;
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: clamp(24px, 3.4vw, 38px);
+  font-weight: 700;
+  letter-spacing: -.055em;
+  line-height: 1.05;
+}
+
+.luxo-launch h2 em {
+  color: var(--secondary);
+  font-family: var(--font-serif);
+  font-weight: 400;
+}
+
+.luxo-launch-copy p {
+  max-width: 650px;
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 12.5px;
+  line-height: 1.7;
+}
+
+.luxo-launch-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 14px;
+}
+
+.luxo-launch-tags span {
+  padding: 5px 7px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 8px;
+  letter-spacing: .08em;
+}
+
+.luxo-launch-action {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  min-height: 82px;
+  padding: 15px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-md);
+  background: color-mix(in srgb, var(--surface-solid) 88%, transparent);
+  color: var(--ink);
+  text-decoration: none;
+  transition: border-color .2s ease, transform .2s ease, background .2s ease;
+}
+
+.luxo-launch-action:hover,
+.luxo-launch-action:focus-visible {
+  border-color: var(--secondary);
+  background: var(--surface-solid);
+  transform: translateY(-2px);
+  outline: none;
+}
+
+.luxo-launch-mark {
+  display: grid;
+  place-items: center;
+  width: 43px;
+  height: 43px;
+  flex: 0 0 43px;
+  border: 1px solid color-mix(in srgb, var(--secondary) 55%, var(--line));
+  border-radius: 50%;
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: -.08em;
+}
+
+.luxo-launch-mark span {
+  color: var(--secondary);
+}
+
+.luxo-launch-action-copy {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.luxo-launch-action-copy strong {
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: .12em;
+}
+
+.luxo-launch-action-copy small {
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.4;
+}
+
+.luxo-launch-arrow {
+  color: var(--secondary);
+  font-size: 20px;
+  transition: transform .2s ease;
+}
+
+.luxo-launch-action:hover .luxo-launch-arrow {
+  transform: translate(3px, -3px);
+}
+
+@media (max-width: 680px) {
+  .luxo-launch {
+    grid-template-columns: 1fr;
+    gap: 16px;
+    padding: 17px;
+  }
+
+  .luxo-launch-action {
+    min-height: 70px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .luxo-launch-action,
+  .luxo-launch-arrow {
+    transition: none;
+  }
+}
