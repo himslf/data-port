@@ -2420,3 +2420,5 @@ button {
     transition: none;
   }
 }
+
+.luxo-launch-actions{position:relative;z-index:1;display:grid;gap:10px}
