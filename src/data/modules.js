@@ -21,8 +21,16 @@ export const PORTFOLIO_TRACKS = [
         summary: '24 stores · 11 tables · 8,768 records · Synthetic luxury eyewear operations'
       },
       {
-        id: 'next-dataset',
+        id: 'luxoptics-systems',
         code: 'PRJ-02',
+        name: 'LuxOptics Connected Retail',
+        engine: 'Storefront + Operations HQ',
+        status: 'active',
+        summary: 'Customer storefront and internal operations dashboard reading the same 11-table LuxOptics seed database.'
+      },
+      {
+        id: 'next-dataset',
+        code: 'PRJ-03',
         name: 'PostgreSQL / Public Dataset',
         engine: 'PostgreSQL',
         status: 'queued',
