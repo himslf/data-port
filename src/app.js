@@ -612,7 +612,7 @@ function renderResults() {
 
   if (!res.ok) {
     dom.resultsMeta.textContent = 'Query error';
-    dom.resultsBody.innerHTML = `<div class="results-error">${res.error}</div>`;
+    dom.resultsBody.innerHTML = `<div class="results-error">${escapeHtml(res.error)}</div>`;
     return;
   }
 
@@ -645,7 +645,7 @@ function renderResults() {
     .map((col, idx) => {
       const sorted = state.sortColIndex === idx;
       const glyph = sorted ? (state.sortDir === 'asc' ? '▲' : '▼') : '↕';
-      return `<th class="${sorted ? 'is-sorted' : ''}" data-sort-col="${idx}" data-cursor="SORT">${col}<span class="sort-glyph">${glyph}</span></th>`;
+      return `<th class="${sorted ? 'is-sorted' : ''}" data-sort-col="${idx}" data-cursor="SORT">${escapeHtml(col)}<span class="sort-glyph">${glyph}</span></th>`;
     })
     .join('');
 
@@ -658,7 +658,7 @@ function renderResults() {
             const classes = [cell.isNum ? 'is-num' : '', cell.isNegFlag ? 'is-flag-neg' : '']
               .filter(Boolean)
               .join(' ');
-            return `<td class="${classes}" title="${val === null ? 'NULL' : String(val).replace(/"/g, '&quot;')}">${cell.html}</td>`;
+            return `<td class="${classes}" title="${escapeHtml(val === null ? 'NULL' : String(val))}">${cell.html}</td>`;
           })
           .join('')}</tr>`
     )
