@@ -186,6 +186,30 @@ export const SERVICENOW_CURRICULUM = {
       example: 'Use a repeatable lab note: objective → setup → exact clicks/configuration → expected result → evidence → what could go wrong → cleanup/reset.',
       tip: 'Do not practice destructive changes in a production instance. Use a PDI or authorized development environment, and follow current platform instructions.'
     }
+    ,
+    {
+      title: '09 · CSA exam blueprint, format, and readiness strategy',
+      weight: 'Exam preparation',
+      level: 'Put the domains together',
+      body: 'Use the official blueprint as the source of truth. The January 2026 mainline specification lists six domains and gives Database Management and Platform Security the largest share. This guide follows those published weights, but the blueprint explicitly says its listed sub-skills are not an exhaustive list.',
+      bullets: [
+        'Domain 1 · Platform Overview and Navigation — 7%.',
+        'Domain 2 · Instance Configuration — 10%.',
+        'Domain 3 · Configuring Applications for Collaboration — 20%.',
+        'Domain 4 · Self Service & Automation — 20%.',
+        'Domain 5 · Database Management and Platform Security — 30%.',
+        'Domain 6 · Data Migration and Integration — 13%.',
+        'Published exam format: 60 questions in 90 minutes. The blueprint describes single-answer multiple-choice and multiple-select questions; for multiple-select, select all required correct responses. The published specification states partial credit is not provided for those items.',
+        'Do not assume a universal 70% passing score. ServiceNow states that the cut score is not publicly shared and is not always 70%.',
+        'ServiceNow recommends its official Welcome to ServiceNow and ServiceNow Administration Fundamentals preparation. Hands-on instance experience and the current enrolled learning path matter.',
+        'Study proportionally to the published weights, but do not ignore small domains: a 7% domain still contributes questions and can distinguish a prepared candidate.',
+        'Use active recall: explain the purpose of each feature, where it runs (client/server/platform), what record/table it affects, and which alternative tool is commonly confused with it.',
+        'For every topic, pair a definition with a hands-on example. Build, inspect the resulting record, test permissions, and explain what would happen when the condition is false.',
+        'Before registering, verify exam availability, fees, retake rules, delivery options, and current blueprint in ServiceNow University. Exam logistics and pricing can change.'
+      ],
+      example: 'A good revision loop: 1) read one blueprint objective; 2) explain it without notes; 3) perform it in a PDI; 4) inspect the resulting record/configuration; 5) answer a scenario question; 6) write down the distinction you initially missed.',
+      tip: 'Do not memorize isolated definitions only. CSA questions often describe a situation and ask which platform feature is the best fit. Know the “why”, “where”, and “when” for each tool.'
+    }
   ],
   comparisons: [
     ['UI Policy', 'Client-side form behavior', 'Show/hide, mandatory, or read-only fields for a form condition.'],
