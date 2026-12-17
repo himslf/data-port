@@ -1,18 +1,50 @@
 # data.himslf.com
 
-Interactive Data & SQL Analytics Portfolio by **HIMSLF**.
+Interactive learning and analytics portfolio by **HIMSLF**.
+
+## Active learning tracks
+
+- **01 · SQL** — Interactive SQLite WASM workbench using the fictional LuxOptics retail dataset. Includes read queries, parameterized lessons, schema visualization, independent challenges, and a writable SQL lab.
+- **02 · Power BI** — Reserved for a future dashboard and DAX track; intentionally unchanged.
+- **03 · Excel** — Beginner curriculum covering workbook fundamentals, data types, formulas, cell references, essential functions, logic, lookups, text/date functions, Tables, sorting/filtering, conditional formatting, data validation, charts, PivotTables, Power Query, and a LuxOptics operations workbook capstone.
+- **04 · ServiceNow** — CSA-aligned administration curriculum covering all six domains in the January 2026 official mainline blueprint, with detailed concepts, admin tool comparisons, a glossary, practice questions, PDI labs, and official resources.
+- **05 · Python** — Reserved for a future track; intentionally unchanged.
+
+## Writable SQL sandbox
+
+The LuxOptics database is loaded into an isolated in-memory SQLite instance in each visitor's browser. Visitors can run \`SELECT\`, \`INSERT\`, \`UPDATE\`, \`DELETE\`, \`CREATE\`, \`ALTER\`, and \`DROP\` statements against their own session copy.
+
+- Changes are not sent to a server and do not modify the repository's seed database.
+- **Export DB** downloads the modified SQLite database so work can be retained.
+- **Restore Seed** discards current in-browser changes and reloads the original \`LuxOptics.sqlite\`.
+- Transaction-control commands and connection-level commands such as \`ATTACH\`, \`DETACH\`, \`VACUUM\`, and \`PRAGMA\` are reserved by the workbench.
 
 ## Architecture
-- **Modular Track Shell** (`src/data/modules.js`): Launches with **01 // SQL** active and built-in slots for **Power BI**, **Excel**, **ServiceNow**, and **Python**.
-- **Client-Side SQLite WASM Engine** (`vendor/sql-wasm.js` + `assets/data/LuxOptics.sqlite`): Executes real read-only SQL queries directly in the browser with sub-millisecond latency and zero backend infrastructure.
-- **Interactive Schema Constellation** (`src/components/schema-constellation.js`): Live 11-table relational map that highlights tables referenced by the active query and previews live table rows on click.
-- **Calm Tactical Design System**: Shares visual DNA with `himslf.com` across three selectable themes (`Acid`, `Ultraviolet`, `Paper`), paired with a subtle toggleable optical reticle cursor that gracefully steps aside inside text editors and data tables.
 
-## Local Preview
-```bash
+- **Track registry:** \`src/data/modules.js\`
+- **SQL progression:** \`src/data/luxoptics-queries.js\`
+- **SQLite engine:** \`src/engine/sqlite-runner.js\`
+- **Excel curriculum:** \`src/data/excel-curriculum.js\`
+- **ServiceNow curriculum:** \`src/data/servicenow-curriculum.js\`
+- **Schema map:** \`src/components/schema-constellation.js\`
+- **Styles:** \`src/styles/main.css\`
+- **Database:** \`assets/data/LuxOptics.sqlite\`
+- **SQLite WASM runtime:** \`vendor/\`
+
+## Local preview
+
+Serve the repository root over HTTP (ES modules and the database asset require a local server):
+
+\`\`\`bash
 python3 -m http.server 8080
-```
-Open `http://localhost:8080`.
+\`\`\`
 
-## Dataset Note
-**LuxOptics** is a fictional luxury optical retail dataset created strictly for SQL and analytics portfolio work. Real eyewear brand names appear for realism, while all stores, employees, transactions, and operational metrics are synthetic.
+Open \`http://localhost:8080\`.
+
+## Dataset note
+
+**LuxOptics** is a fictional luxury optical retailer. All stores, employees, transactions, and operational metrics are synthetic. Real eyewear brand names are included only to make the practice catalog realistic.
+
+## CSA exam alignment
+
+The ServiceNow section references the official [CSA Mainline Exam Blueprint](https://learning.servicenow.com/kb?id=kb_article_view&sysparm_article=KB0011554), updated January 2026. Always confirm the current blueprint and course material in ServiceNow University before sitting the exam. The curriculum is an independent study companion, not official ServiceNow training or a guarantee of exam success.
