@@ -48,29 +48,19 @@ export const PORTFOLIO_TRACKS = [
     id: 'excel',
     index: '03',
     label: 'Excel',
-    status: 'queued',
-    tagline: 'Financial modeling, Power Query & operational audit workbooks',
+    status: 'active',
+    tagline: 'Beginner Excel foundations through operational analysis',
     description:
-      'Planned showcase for clean Excel analytical workbooks: XLOOKUP / INDEX-MATCH reconciliation templates, PivotTable reporting layers, and Power Query ETL transformations.',
-    plannedDeliverables: [
-      'Store-level inventory variance & shrink audit template',
-      'Automated supplier invoice aging & review tracker',
-      'Executive summary sheet built from raw CSV exports'
-    ]
+      'A complete beginner curriculum covering workbook fundamentals, formulas, references, core functions, logic, lookups, text and dates, Tables, filters, validation, PivotTables, charts, and Power Query, ending with a LuxOptics operations workbook.'
   },
   {
     id: 'servicenow',
     index: '04',
     label: 'ServiceNow',
-    status: 'queued',
-    tagline: 'ITSM reporting, CMDB data hygiene & workflow analytics',
+    status: 'active',
+    tagline: 'ServiceNow administration & Certified System Administrator preparation',
     description:
-      'Planned bridge between data analytics and ServiceNow administration: incident SLA reporting, backlog trend analysis, CMDB data quality audits, and automated escalation triggers.',
-    plannedDeliverables: [
-      'Incident & SLA compliance performance analytics views',
-      'CMDB discrepancy & orphan CI audit workflows',
-      'Operational anomaly-to-ticket routing case study'
-    ]
+      'A substantial CSA-aligned learning path covering platform navigation, instance configuration, collaboration, self-service, automation, data administration, platform security, CMDB/CSDM, imports, integrations, and controlled customization.'
   },
   {
     id: 'python',
