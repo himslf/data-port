@@ -116,6 +116,28 @@ export const EXCEL_CURRICULUM = {
       example: 'Variance: =[@counted_qty]-[@system_qty_on_hand]\nStatus: =IF([@variance]=0,"Match",IF([@variance]<0,"Shortage","Overage"))',
       tip: 'A good analyst does not merely make a colorful spreadsheet. The workbook should be traceable, refreshable, understandable, and difficult to misuse.'
     }
+    ,
+    {
+      title: '14 · Formula errors, auditing, named ranges, and file hygiene',
+      level: 'Finish the foundations',
+      body: 'A useful beginner knows how to diagnose a workbook, not just write formulas. Learn to recognize common errors, trace dependencies, protect the right cells, and save in a format that preserves the work.',
+      bullets: [
+        '#N/A usually means a lookup did not find a match; check key values, exact-match settings, spaces, and data types.',
+        '#VALUE! often means a formula received an incompatible value or argument.',
+        '#REF! means a formula refers to a cell or range that is no longer valid.',
+        '#DIV/0! means a calculation attempted to divide by zero or a blank denominator.',
+        '#NAME? often means Excel does not recognize a function or named range; check spelling and version support.',
+        '#SPILL! means a dynamic-array formula cannot place its results because cells in the spill range are blocked.',
+        'Use Trace Precedents / Trace Dependents and Evaluate Formula to inspect calculation paths.',
+        'Named ranges give important cells readable names, such as Tax_Rate or Annual_Target. Keep names descriptive and scoped deliberately.',
+        'Protect worksheet structure or formula cells when appropriate, but remember worksheet protection is not strong data security.',
+        'Common formats: .xlsx (standard workbook), .xlsm (macro-enabled), .csv (plain-text single-table export; loses formulas, formatting, and extra sheets), .txt (text data), .pdf (fixed-layout sharing).',
+        'Save source data separately from derived analysis. Keep dated versions or use a controlled shared location when a workbook is business-critical.',
+        'Modern Excel versions support dynamic arrays such as FILTER, SORT, and UNIQUE. Their availability depends on the Excel version; spilled results need clear cells below/right of the formula.'
+      ],
+      example: '=FILTER(tblInvoices, tblInvoices[Payment Status]="Open")\n=SORT(UNIQUE(tblSales[Store]))\nUse Formulas → Trace Precedents to see which cells feed a selected result.',
+      tip: 'A CSV is not an Excel workbook. Exporting to CSV keeps one flat data table, not multiple worksheets, formulas, formatting, PivotTables, or charts.'
+    }
   ],
   glossary: [
     ['Cell reference', 'The address of a cell, such as B7.'],
