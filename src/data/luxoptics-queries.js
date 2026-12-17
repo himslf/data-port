@@ -1,5 +1,5 @@
 /**
- * Curated LuxOptics SQL Progression — Stages 01 through 04 + Free Lab
+ * Curated LuxOptics SQL Progression — Stages 01 through 05 + Free Lab
  * Add new stages (Joins, Aggregations, CTEs, Window Functions) right here as skills grow.
  */
 export const SQL_STAGES = [
