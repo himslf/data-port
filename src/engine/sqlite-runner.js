@@ -111,7 +111,7 @@ export class SqliteRunner {
         changedRows: Math.max(0, afterRows - beforeRows),
         elapsedMs,
         tables: this.extractTables(sql),
-        statementType: /^\s*(SELECT|WITH)\b/i.test(cleaned) ? 'read' : 'write'
+        statementType: lastResult ? 'read' : 'write'
       };
     } catch (err) {
       try {
