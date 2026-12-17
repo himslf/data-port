@@ -28,6 +28,18 @@ export const SQL_STAGES = [
     subtitle: 'Independent Practice'
   },
   {
+    id: 'challenges',
+    code: '04',
+    label: 'Challenges',
+    subtitle: 'Independent Practice'
+  },
+  {
+    id: 'writes',
+    code: '05',
+    label: 'Write Lab',
+    subtitle: 'CREATE · INSERT · UPDATE · DELETE'
+  },
+  {
     id: 'playground',
     code: '∞',
     label: 'Free Lab',
@@ -571,17 +583,122 @@ FROM products
 LIMIT 10;`
   },
 
+  // ================= STAGE 05: WRITABLE SANDBOX =================
+  {
+    id: 'w-create-table',
+    stage: 'writes',
+    code: '05.1',
+    title: 'Create Your Scratch Table',
+    question: 'Create a personal table without changing the original LuxOptics tables.',
+    note: 'This is a real CREATE TABLE statement. It changes only your in-browser database copy. Restore Seed returns to the original dataset.',
+    concepts: ['CREATE TABLE', 'PRIMARY KEY', 'DEFAULT'],
+    controls: [],
+    buildSql: () => `CREATE TABLE IF NOT EXISTS analyst_sandbox (
+    note_id INTEGER PRIMARY KEY,
+    task_name TEXT NOT NULL,
+    status TEXT NOT NULL DEFAULT 'Open',
+    created_at TEXT DEFAULT CURRENT_TIMESTAMP
+);`
+  },
+  {
+    id: 'w-insert',
+    stage: 'writes',
+    code: '05.2',
+    title: 'Insert Practice Records',
+    question: 'Add three records to the table you created in 05.1.',
+    note: 'INSERT adds rows. OR IGNORE makes this example safe to rerun because note_id is a primary key.',
+    concepts: ['INSERT', 'VALUES', 'OR IGNORE'],
+    controls: [],
+    buildSql: () => `INSERT OR IGNORE INTO analyst_sandbox (note_id, task_name, status)
+VALUES
+    (1, 'Review negative inventory', 'Open'),
+    (2, 'Reconcile supplier invoice', 'In Progress'),
+    (3, 'Check refund exception', 'Open');`
+  },
+  {
+    id: 'w-select',
+    stage: 'writes',
+    code: '05.3',
+    title: 'Read Back Your Records',
+    question: 'Use SELECT to inspect the rows you just inserted.',
+    note: 'A write statement changes data; SELECT reads it. Your edits remain available until you restore the seed database or reload the page.',
+    concepts: ['SELECT', 'ORDER BY'],
+    controls: [],
+    buildSql: () => `SELECT
+    note_id,
+    task_name,
+    status,
+    created_at
+FROM analyst_sandbox
+ORDER BY note_id;`
+  },
+  {
+    id: 'w-update',
+    stage: 'writes',
+    code: '05.4',
+    title: 'Update a Record',
+    question: 'Change the status of the supplier invoice task.',
+    note: 'UPDATE changes existing rows. Always inspect the WHERE clause before running an update; without WHERE, every row may be changed.',
+    concepts: ['UPDATE', 'SET', 'WHERE'],
+    controls: [],
+    buildSql: () => `UPDATE analyst_sandbox
+SET status = 'Complete'
+WHERE note_id = 2;
+
+SELECT *
+FROM analyst_sandbox
+ORDER BY note_id;`
+  },
+  {
+    id: 'w-delete',
+    stage: 'writes',
+    code: '05.5',
+    title: 'Delete One Practice Record',
+    question: 'Remove only the refund-exception practice task.',
+    note: 'DELETE removes matching rows. The WHERE clause is essential. This example targets only note_id 3 in your scratch table.',
+    concepts: ['DELETE', 'WHERE'],
+    controls: [],
+    buildSql: () => `DELETE FROM analyst_sandbox
+WHERE note_id = 3;
+
+SELECT *
+FROM analyst_sandbox
+ORDER BY note_id;`
+  },
+  {
+    id: 'w-copy',
+    stage: 'writes',
+    code: '05.6',
+    title: 'Create a Working Copy of a Table',
+    question: 'Create a separate table containing a filtered set of products.',
+    note: 'CREATE TABLE AS SELECT materializes a new table from a query result. It does not preserve every original constraint or index.',
+    concepts: ['CREATE TABLE AS', 'SELECT', 'WHERE'],
+    controls: [],
+    buildSql: () => `CREATE TABLE IF NOT EXISTS premium_product_review AS
+SELECT
+    product_id,
+    product_name,
+    category,
+    list_price
+FROM products
+WHERE list_price >= 700;
+
+SELECT *
+FROM premium_product_review
+LIMIT 25;`
+  },
+
   // ================= FREE LAB =================
   {
     id: 'lab-sandbox',
     stage: 'playground',
     code: '∞',
     title: 'Open SQLite Sandbox',
-    question: 'Query any of the 11 LuxOptics tables freely — safe, read-only, in-memory.',
+    question: 'Query and modify your isolated in-browser database. SQL writes are allowed; restore the seed to start over.',
     note: 'Click any table node in the Schema Constellation below to inspect columns or drop a quick preview query into this editor.',
-    concepts: ['Full SQLite', 'Read-Only', 'Live WASM'],
+    concepts: ['Full SQLite', 'Writable Sandbox', 'Live WASM'],
     controls: [],
-    buildSql: () => `-- Open Sandbox | Run any SELECT query against LuxOptics.sqlite
+    buildSql: () => `-- Open Sandbox | Read and write your isolated LuxOptics database copy
 -- Tip: Click any node in the Schema Constellation below to inspect its columns.
 
 SELECT
