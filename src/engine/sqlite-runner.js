@@ -1,17 +1,19 @@
 /**
- * Read-only in-browser SQLite WASM Runner
- * Loads LuxOptics.sqlite completely client-side with sub-millisecond query execution.
+ * Writable, in-browser SQLite WASM workbench.
+ * Every visitor gets an isolated in-memory copy of the seed database. Changes last for
+ * the current page session; export a database backup to keep them, or reset to restore seed data.
  */
 import { LUXOPTICS_SCHEMA } from '../data/luxoptics-schema.js';
 
 const TABLE_NAMES = Object.keys(LUXOPTICS_SCHEMA);
-const MUTATION_PATTERN = /\b(INSERT|UPDATE|DELETE|DROP|ALTER|CREATE|REPLACE|TRUNCATE|ATTACH|DETACH|VACUUM)\b/i;
+const BLOCKED_PATTERN = /\\b(ATTACH|DETACH|VACUUM|BEGIN|COMMIT|ROLLBACK|SAVEPOINT|RELEASE|PRAGMA|LOAD_EXTENSION)\\b/i;
 
 export class SqliteRunner {
   constructor() {
     this.db = null;
     this.ready = false;
     this.dbSizeKb = 424;
+    this.seedBytes = null;
   }
 
   async init(dbPath = './assets/data/LuxOptics.sqlite') {
@@ -30,7 +32,9 @@ export class SqliteRunner {
     }
     const buffer = await response.arrayBuffer();
     this.dbSizeKb = Math.round(buffer.byteLength / 1024);
-    this.db = new SQL.Database(new Uint8Array(buffer));
+    this.seedBytes = new Uint8Array(buffer);
+    this.SQL = SQL;
+    this.db = new SQL.Database(new Uint8Array(this.seedBytes));
     this.ready = true;
     return this;
   }
@@ -52,6 +56,19 @@ export class SqliteRunner {
     return Array.from(found);
   }
 
+  reset() {
+    if (!this.SQL || !this.seedBytes) throw new Error('Seed database is not available yet.');
+    if (this.db) this.db.close();
+    this.db = new this.SQL.Database(new Uint8Array(this.seedBytes));
+    this.ready = true;
+    return true;
+  }
+
+  exportDatabase() {
+    if (!this.ready || !this.db) throw new Error('Database engine is not ready.');
+    return this.db.export();
+  }
+
   execute(sql) {
     if (!this.ready || !this.db) {
       return { ok: false, error: 'Database engine is still initializing.' };
@@ -59,42 +76,48 @@ export class SqliteRunner {
 
     const cleaned = this.stripComments(sql);
     if (!cleaned) {
-      return { ok: false, error: 'Enter a SELECT query to run.' };
+      return { ok: false, error: 'Enter a SQL statement to run.' };
     }
 
-    if (MUTATION_PATTERN.test(cleaned)) {
+    // SQL.js runs entirely in this visitor's browser. Permit normal DDL/DML, but
+    // reserve transaction control and connection/engine pragmas for the runner.
+    // Remove comments and quoted literals before checking blocked command keywords.
+    const policySql = cleaned
+      .replace(/'(?:''|[^'])*'/g, "''")
+      .replace(/"(?:""|[^"])*"/g, '""')
+      .replace(/`(?:``|[^`])*`/g, '``')
+      .replace(/\[[^\]]*\]/g, '[]');
+    if (BLOCKED_PATTERN.test(policySql)) {
       return {
         ok: false,
-        error: 'Sandbox is read-only — write statements (INSERT, UPDATE, DELETE, DROP, ALTER) are disabled.'
+        error: 'This workbench reserves transaction control and connection-level commands (ATTACH, DETACH, VACUUM, BEGIN/COMMIT/ROLLBACK, SAVEPOINT, PRAGMA, and extension loading). INSERT, UPDATE, DELETE, CREATE, ALTER, and DROP are available in your isolated browser database.'
       };
     }
 
     const start = performance.now();
     try {
+      this.db.exec('SAVEPOINT __workbench_run;');
+      const beforeRows = this.db.exec('SELECT total_changes() AS n')[0].values[0][0];
       const results = this.db.exec(sql);
+      const afterRows = this.db.exec('SELECT total_changes() AS n')[0].values[0][0];
+      this.db.exec('RELEASE __workbench_run;');
       const elapsedMs = performance.now() - start;
-
-      if (!results || results.length === 0) {
-        return {
-          ok: true,
-          columns: [],
-          rows: [],
-          rowCount: 0,
-          elapsedMs,
-          tables: this.extractTables(sql)
-        };
-      }
-
-      const lastResult = results[results.length - 1];
+      const lastResult = results && results.length ? results[results.length - 1] : null;
       return {
         ok: true,
-        columns: lastResult.columns,
-        rows: lastResult.values,
-        rowCount: lastResult.values.length,
+        columns: lastResult ? lastResult.columns : [],
+        rows: lastResult ? lastResult.values : [],
+        rowCount: lastResult ? lastResult.values.length : 0,
+        changedRows: Math.max(0, afterRows - beforeRows),
         elapsedMs,
-        tables: this.extractTables(sql)
+        tables: this.extractTables(sql),
+        statementType: /^\\s*(SELECT|WITH)\\b/i.test(cleaned) ? 'read' : 'write'
       };
     } catch (err) {
+      try {
+        this.db.exec('ROLLBACK TO __workbench_run;');
+        this.db.exec('RELEASE __workbench_run;');
+      } catch { /* savepoint may not exist if opening it failed */ }
       return {
         ok: false,
         error: err?.message || String(err),
