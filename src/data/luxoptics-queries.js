@@ -28,12 +28,6 @@ export const SQL_STAGES = [
     subtitle: 'Independent Practice'
   },
   {
-    id: 'challenges',
-    code: '04',
-    label: 'Challenges',
-    subtitle: 'Independent Practice'
-  },
-  {
     id: 'writes',
     code: '05',
     label: 'Write Lab',
