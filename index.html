@@ -64,7 +64,7 @@
             SQL Analytics <span class="serif-italic">Workbench</span>
           </h1>
           <p class="page-lead">
-            A live, read-only relational database running locally in your browser. Explore Foundations through pattern matching, click parameter pills to watch queries rewrite in real time, or run your own SQL directly.
+            A live, writable relational sandbox running locally in your browser. Explore SQL foundations, run SELECT queries, build tables, insert and update records, test deletes, and export your own database copy.
           </p>
         </div>
 
@@ -128,7 +128,7 @@
                 <div class="touched-tables" id="touched-tables"></div>
               </div>
               <div class="editor-actions">
-                <button type="button" class="btn-ghost" id="btn-reset" data-cursor="RESET SQL">Reset</button>
+                <button type="button" class="btn-ghost" id="btn-reset" data-cursor="RESET SQL">Reset Query</button>
                 <button type="button" class="btn-ghost" id="btn-copy" data-cursor="COPY SQL">Copy</button>
                 <button type="button" class="btn-primary" id="btn-run" data-cursor="EXEC ⌘↵">
                   Run Query <kbd>⌘↵</kbd>
@@ -157,6 +157,8 @@
             <div class="results-toolbar">
               <div class="results-meta" id="results-meta">Ready to execute</div>
               <div class="results-controls">
+                <button type="button" class="btn-ghost" id="btn-reset-seed" title="Discard session changes and restore original LuxOptics data">Restore Seed</button>
+                <button type="button" class="btn-ghost" id="btn-export-database" title="Download your modified SQLite database">Export DB</button>
                 <input
                   type="search"
                   id="results-filter"
