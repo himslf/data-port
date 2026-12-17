@@ -115,8 +115,7 @@ export const EXCEL_CURRICULUM = {
       bullets: ['01 · Import stores, inventory, physical_counts, supplier_invoices, and products as separate source tables.', '02 · Confirm headers, data types, unique keys, blanks, duplicates, and row counts.', '03 · Add a reconciliation sheet: store_id + product_id, system quantity, counted quantity, variance.', '04 · Calculate variance = physical_count − system_qty_on_hand.', '05 · Add a status using IF: Match, Shortage, or Overage.', '06 · Use XLOOKUP to bring in store names and product descriptions.', '07 · Use SUMIFS / COUNTIFS to summarize shortages by store and category.', '08 · Build a PivotTable and a chart for the largest variances.', '09 · Add data validation to review status and conditional formatting to flag exceptions.', '10 · Write a short conclusion separating observed facts from possible explanations.'],
       example: 'Variance: =[@counted_qty]-[@system_qty_on_hand]\nStatus: =IF([@variance]=0,"Match",IF([@variance]<0,"Shortage","Overage"))',
       tip: 'A good analyst does not merely make a colorful spreadsheet. The workbook should be traceable, refreshable, understandable, and difficult to misuse.'
-    }
-    ,
+    },
     {
       title: '14 · Formula errors, auditing, named ranges, and file hygiene',
       level: 'Finish the foundations',
