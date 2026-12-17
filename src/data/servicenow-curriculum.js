@@ -185,8 +185,7 @@ export const SERVICENOW_CURRICULUM = {
       ],
       example: 'Use a repeatable lab note: objective → setup → exact clicks/configuration → expected result → evidence → what could go wrong → cleanup/reset.',
       tip: 'Do not practice destructive changes in a production instance. Use a PDI or authorized development environment, and follow current platform instructions.'
-    }
-    ,
+    },
     {
       title: '09 · CSA exam blueprint, format, and readiness strategy',
       weight: 'Exam preparation',
