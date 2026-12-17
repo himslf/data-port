@@ -2198,3 +2198,33 @@ button {
     flex-wrap: wrap;
   }
 }
+
+
+.sandbox-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin: 12px 0 18px;
+  padding: 11px 14px;
+  border: 1px solid var(--accent-border);
+  border-radius: var(--radius-sm);
+  background: var(--accent-soft);
+  color: var(--ink-soft);
+  font-size: 12px;
+  line-height: 1.55;
+}
+
+.sandbox-note strong {
+  flex: 0 0 auto;
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: .08em;
+}
+
+@media (max-width: 600px) {
+  .sandbox-note {
+    flex-direction: column;
+    gap: 5px;
+  }
+}
