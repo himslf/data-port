@@ -600,7 +600,7 @@ LIMIT 10;`
     code: '05.2',
     title: 'Insert Practice Records',
     question: 'Add three records to the table you created in 05.1.',
-    note: 'INSERT adds rows. OR IGNORE makes this example safe to rerun because note_id is a primary key.',
+    note: 'Run 05.1 first to create the table. INSERT adds rows; OR IGNORE makes this example safe to rerun because note_id is a primary key.',
     concepts: ['INSERT', 'VALUES', 'OR IGNORE'],
     controls: [],
     buildSql: () => `INSERT OR IGNORE INTO analyst_sandbox (note_id, task_name, status)
@@ -632,7 +632,7 @@ ORDER BY note_id;`
     code: '05.4',
     title: 'Update a Record',
     question: 'Change the status of the supplier invoice task.',
-    note: 'UPDATE changes existing rows. Always inspect the WHERE clause before running an update; without WHERE, every row may be changed.',
+    note: 'Run 05.1 and 05.2 first. UPDATE changes existing rows. Always inspect the WHERE clause; without WHERE, every row may be changed.',
     concepts: ['UPDATE', 'SET', 'WHERE'],
     controls: [],
     buildSql: () => `UPDATE analyst_sandbox
@@ -649,7 +649,7 @@ ORDER BY note_id;`
     code: '05.5',
     title: 'Delete One Practice Record',
     question: 'Remove only the refund-exception practice task.',
-    note: 'DELETE removes matching rows. The WHERE clause is essential. This example targets only note_id 3 in your scratch table.',
+    note: 'Run 05.1 and 05.2 first. DELETE removes matching rows. The WHERE clause is essential. This example targets only note_id 3 in your scratch table.',
     concepts: ['DELETE', 'WHERE'],
     controls: [],
     buildSql: () => `DELETE FROM analyst_sandbox
