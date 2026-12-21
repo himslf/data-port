@@ -66,9 +66,9 @@ export const PORTFOLIO_TRACKS = [
     index: '04',
     label: 'ServiceNow',
     status: 'active',
-    tagline: 'ServiceNow administration & Certified System Administrator preparation',
+    tagline: 'CSA Exam Mental-Map, daily recall flashcards & scenario drills',
     description:
-      'A substantial CSA-aligned learning path covering platform navigation, instance configuration, collaboration, self-service, automation, data administration, platform security, CMDB/CSDM, imports, integrations, and controlled customization.'
+      'Interactive CSA exam prep studio built around tool-selection constraints, Business Rule / ACL / Coalesce execution orders, exact All-menu navigation trails, all 6 January 2026 blueprint domains with PDI drills, classic exam traps, 18 active-recall flashcards, and 18 graded scenario questions.'
   },
   {
     id: 'python',

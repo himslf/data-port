@@ -4,6 +4,7 @@
 import { PORTFOLIO_TRACKS } from './data/modules.js';
 import { EXCEL_CURRICULUM } from './data/excel-curriculum.js';
 import { SERVICENOW_CURRICULUM } from './data/servicenow-curriculum.js';
+import { renderServiceNowStudio } from './components/servicenow-studio.js';
 import { SQL_STAGES, LUXOPTICS_QUERIES } from './data/luxoptics-queries.js';
 import { SqliteRunner, exportRowsToCsv } from './engine/sqlite-runner.js';
 import { highlightSql } from './components/sql-highlight.js';
@@ -250,11 +251,20 @@ function renderActiveTrackView() {
   dom.trackSqlView.hidden = true;
   dom.trackRoadmapView.hidden = false;
 
-  const curriculum = track.id === 'excel'
-    ? EXCEL_CURRICULUM
-    : track.id === 'servicenow'
-      ? SERVICENOW_CURRICULUM
-      : null;
+  if (track.id === 'servicenow') {
+    renderServiceNowStudio({
+      container: dom.roadmapPanel,
+      curriculum: SERVICENOW_CURRICULUM,
+      onBackToSql: () => {
+        state.activeTrack = 'sql';
+        renderTrackNav();
+        renderActiveTrackView();
+      }
+    });
+    return;
+  }
+
+  const curriculum = track.id === 'excel' ? EXCEL_CURRICULUM : null;
   if (curriculum) {
     renderCurriculum(track, curriculum);
     return;

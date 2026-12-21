@@ -1,267 +1,985 @@
 /**
- * ServiceNow CSA study curriculum aligned to the January 2026 official mainline blueprint.
- * Educational companion, not a substitute for current ServiceNow University course materials.
+ * ServiceNow CSA Exam Mental-Map, Daily Recall & Full Prep Curriculum
+ * Built around the CSA Exam Mental-Map & Daily Review framework and aligned
+ * to ServiceNow's January 2026 CSA Mainline Exam Blueprint.
+ * Educational companion, not a substitute for current ServiceNow University courses.
  */
 export const SERVICENOW_CURRICULUM = {
-  eyebrow: 'MODULE 04 · SERVICENOW ADMINISTRATION',
-  title: 'ServiceNow platform & CSA preparation',
-  intro: 'A substantial beginner-to-exam-prep curriculum covering the platform, administration, collaboration, self-service, automation, data, security, integrations, and controlled customization. Learn the concept, understand the administrator’s decision, then practice it in a Personal Developer Instance (PDI).',
+  eyebrow: 'MODULE 04 · SERVICENOW CSA EXAM STUDIO',
+  title: 'CSA Exam Mental-Map & Prep Workbench',
+  intro:
+    'Built to be scanned once or twice a day and practiced hands-on in your Personal Developer Instance (PDI). Not a passive textbook—a structured mental-hook system designed to sharpen tool selection under constraints, lock in exact execution orders, anchor platform navigation trails, expose classic exam traps, and drill active recall.',
+  dailyProtocol: {
+    label: 'DAILY 2–5 MIN RECALL PROTOCOL (1–2× DAILY)',
+    lead:
+      'Do not try to memorize sentences word for word. Scan each boundary, sequence, or trail and silently ask two questions:',
+    questions: [
+      '“What is the exact constraint that separates this tool from its neighbor?”',
+      '“Where in my PDI do I click to see, build, or test it?”'
+    ],
+    action: 'Any row or step that feels fuzzy becomes your target for a 5-minute PDI sandbox test.'
+  },
   stats: [
-    ['6', 'official exam domains'],
-    ['100%', 'blueprint coverage'],
-    ['60 / 90', 'questions / minutes']
+    ['6', 'CSA exam domains'],
+    ['60 / 90', 'questions / minutes'],
+    ['10', 'tool boundary pairs'],
+    ['18', 'active recall flashcards']
   ],
-  notice: 'Blueprint alignment: ServiceNow’s January 2026 CSA Mainline Exam Blueprint. Domain weights and objectives can change; always compare this guide with the latest official blueprint and your enrolled ServiceNow University learning path before scheduling an exam.',
-  sections: [
+  notice:
+    'Blueprint alignment: ServiceNow’s January 2026 CSA Mainline Exam Blueprint (60 questions · 90 minutes · single-choice & multiple-select with no partial credit · cut score is not publicly shared and is not always 70%). Always confirm the latest official blueprint in ServiceNow University before scheduling.',
+
+  /* ========================================================================
+     01 // CHOOSING THE RIGHT TOOL UNDER CONSTRAINTS (LOOK-ALIKE PAIRS)
+     ======================================================================== */
+  toolBoundaries: [
     {
-      title: '01 · Platform overview & navigation',
-      weight: '7% of CSA exam',
-      level: 'Domain 1',
-      body: 'ServiceNow is a cloud platform for digitizing and automating work. It combines a shared data model, configurable applications, workflow automation, user experiences, security controls, and integrations. An instance is a customer-specific environment with its own data, configuration, users, and applications.',
-      bullets: [
-        'Platform capabilities: workflow, service management, automation, reporting, integration, application development, and AI-enabled experiences (availability depends on product, licensing, and release).',
-        'Instance: an environment with a unique URL and its own configuration/data. Common environment strategy: development → test → production; organizations may add staging or other environments.',
-        'Next Experience: the modern user experience. Unified Navigation provides access to applications, modules, favorites, history, and search; exact labels can vary by release and configuration.',
-        'Application: a collection of capabilities for a business purpose. Module: a navigable entry within an application. Do not confuse an application with a module.',
-        'All menu: browse applications/modules available to the user. Favorites: save frequently used destinations. History: revisit recently opened records.',
-        'Lists show multiple records; forms show one record. A record is a row in a table; a field is a column/attribute.',
-        'Personalization changes an individual user’s experience; configuration changes platform behavior or shared experience. Know the difference before changing a system.',
-        'Use search to locate records and navigation destinations. Access is still governed by roles, ACLs, and application configuration.'
-      ],
-      example: 'A support analyst opens All → Service Desk → Incidents, filters the list to their assignment group, opens INC record, updates work notes, and assigns it to a technician. The incident is a record in the Incident table; the navigation path is a module.',
-      tip: 'CSA questions often test the distinction between application, module, table, record, field, list, and form. Learn the vocabulary precisely.'
+      id: 'ui-vs-data-policy',
+      pair: 'UI Policy vs. Data Policy',
+      constraint: 'Browser form UX vs. platform-wide data enforcement',
+      first: {
+        name: 'UI Policy',
+        when: 'You only need to change field behavior (Mandatory, Read-only, Visible) or clear a value dynamically on a form in the user’s browser.',
+        pdi: 'Right-click Form Header > Configure > UI Policies',
+        caution: 'Runs client-side only—can be bypassed by List Edit, Import Sets, REST/SOAP APIs, or server scripts. Never treat it as security.'
+      },
+      second: {
+        name: 'Data Policy',
+        when: 'You must enforce Mandatory or Read-only rules everywhere data enters—forms, Import Sets, web services, mobile UI, or APIs.',
+        pdi: 'All > System Policy > Rules > Data Policies',
+        caution: 'Runs on the server and cannot hide/show fields (no Visible action). Can optionally apply on forms via “Use as UI Policy on client”.'
+      },
+      examHook: 'If the prompt mentions “Import Sets”, “web services”, “mobile”, or “regardless of how data enters”, pick Data Policy immediately.'
     },
     {
-      title: '02 · Instance configuration',
-      weight: '10% of CSA exam',
-      level: 'Domain 2',
-      body: 'Instance configuration is the controlled setup of applications, plugins, user interfaces, and shared behavior. Administrators should understand what a change affects, who it affects, and how it moves safely between environments.',
-      bullets: [
-        'Applications and plugins extend platform capability. Check dependencies, licensing/entitlements, compatibility, and impact before activation. A plugin can add tables, modules, roles, flows, and other artifacts.',
-        'Personalization is usually user-specific: list columns, filters, favorites, and preferences. Configuration is broader: form layouts, dictionary settings, UI policies, application menus, and shared platform behavior.',
-        'Common UI components: application navigator/unified navigation, lists, forms, related lists, activity stream, workspaces, dashboards, and contextual menus.',
-        'Form layout controls field placement and sections. Form design/configuration can add fields, related lists, annotations, and formatting. Avoid changing production forms without testing.',
-        'Dictionary entries define field metadata such as label, type, length, default value, reference table, mandatory/read-only behavior, and attributes.',
-        'System properties centralize configurable values. Change only when the behavior is understood and the change is documented.',
-        'Branding and theming can shape the experience, but visual customization should not impair accessibility or usability.',
-        'Application scope separates application artifacts and controls cross-scope access. Know global scope versus a scoped application and why scope boundaries matter.',
-        'Plugin installation and upgrades should follow change governance; do not assume activating a plugin is a reversible cosmetic action.'
-      ],
-      example: 'A team wants the Incident form to show “Business service” near the top. An administrator evaluates the form layout/configuration, tests in a development instance, checks role visibility and impact, then promotes the approved configuration.',
-      tip: 'Ask: is this user personalization, shared configuration, application installation, or data change? The answer determines the right tool and change process.'
+      id: 'ui-policy-vs-client-script',
+      pair: 'UI Policy vs. Client Script',
+      constraint: 'No-code declarative field state vs. custom browser JavaScript',
+      first: {
+        name: 'UI Policy',
+        when: 'No code is needed: simple conditional form field state changes (set Mandatory, Read-only, Visible) or Clear field value.',
+        pdi: 'All > System UI > UI Policies',
+        caution: 'Always ServiceNow’s preferred first choice when no scripting is required; executes after Client Scripts on form load.'
+      },
+      second: {
+        name: 'Client Script',
+        when: 'You need custom JavaScript logic using g_form / g_user on onLoad, onChange, onSubmit, or onCellEdit—such as calculations, confirmations, alerts, or dynamic option filtering.',
+        pdi: 'All > System Definition > Client Scripts',
+        caution: 'Runs in the browser; avoid synchronous server lookups (GlideRecord on client) and use g_scratchpad or GlideAjax instead.'
+      },
+      examHook: 'ServiceNow’s golden rule: “Configure before you code.” If a UI Policy can do it without scripting, Client Script is the wrong answer.'
     },
     {
-      title: '03 · Configuring applications for collaboration',
-      weight: '20% of CSA exam',
-      level: 'Domain 3',
-      body: 'Collaboration features help users create, route, work, communicate about, and report on records. The CSA expects familiarity with list/form anatomy, task behavior, visual work tools, notifications, and reporting.',
-      bullets: [
-        'List anatomy: column headers, rows, list controls, filter builder, breadcrumbs, search, pagination, personalization, and context menus. A list displays records from one table.',
-        'Filter conditions use field / operator / value. Combine conditions with AND/OR carefully. Breadcrumbs summarize an applied filter and can help remove individual conditions.',
-        'Dot-walking follows a reference field to a field on the referenced record, such as Incident → Caller → Department. It does not create a new database column.',
-        'Form anatomy: header, form fields, sections, related lists, activity stream, buttons/actions, and contextual menus. A related list displays records related to the current record.',
-        'Form templates apply predefined field values. Save options differ: Save typically commits and returns to the record/list; Update saves the record. Exact UI wording can vary.',
-        'Task is a foundational table pattern. Incident, Problem, Change Request, and many other work records extend Task and inherit common fields such as number, state, assignment group, assigned_to, priority, and description.',
-        'Task management: assignment group is the team responsible; assigned_to is the individual owner. A task can be assigned to a group before an individual is selected.',
-        'Visual Task Boards (VTBs) organize work as cards and lanes. They are a visual work-management layer, not a replacement for the underlying records.',
-        'Notifications can be triggered by record events or configured conditions. Recipients may be users, groups, roles, or email addresses depending on configuration. Understand when to send, who receives, and what content is included.',
-        'Reports summarize records using filters, grouping, aggregation, and visualization. Dashboards collect visualizations for a role or audience. Platform Analytics capabilities depend on entitlement and release.',
-        'Tags help categorize or find records; they are not a replacement for structured fields or governed taxonomy.',
-        'SLA definitions attach service commitments to task records and track elapsed business time against conditions, schedules, and pause/stop behavior. Distinguish SLA definition, SLA record/instance, and breach.'
-      ],
-      example: 'An incident list filtered to Assignment group is Network Support AND State is not Closed. The administrator adds Priority and Caller columns, saves a reusable filter, and creates a report counting open incidents by priority.',
-      tip: 'Do not mix up Assignment group (team) and Assigned to (person). Also know that dot-walking traverses a reference; it is not a SQL join you manually write.'
+      id: 'personalize-configure-customize',
+      pair: 'Personalize vs. Configure vs. Customize',
+      constraint: 'Individual user view vs. shared no-code setup vs. altering OOTB code',
+      first: {
+        name: 'Personalize',
+        when: 'The change affects ONLY you—your personal list columns (gear icon), personal filter views, or user preferences.',
+        pdi: 'List Gear Icon (Personalize List Columns) or User Menu > Preferences',
+        caution: 'NOT captured in an Update Set. Other users never see your personalized list columns.'
+      },
+      second: {
+        name: 'Configure / Customize',
+        when: 'The change affects ALL users—Form Layout, List Layout, UI Policies, Business Rules, or Application Menus. Captured in an Update Set.',
+        pdi: 'Right-click Form/List Header > Configure > Form Layout / List Layout',
+        caution: 'Configure = using built-in platform tools safely. Customize = modifying out-of-the-box scripts/code, which creates skipped-record risk during upgrades.'
+      },
+      examHook: 'Spot the audience words in the question: “my view / for themselves” = Personalize. “for all ITIL users / globally” = Configure.'
     },
     {
-      title: '04 · Self-service & automation',
-      weight: '20% of CSA exam',
-      level: 'Domain 4',
-      body: 'Self-service lets users resolve needs or request help without relying entirely on an agent. Automation connects triggers, conditions, actions, approvals, and records into repeatable processes.',
-      bullets: [
-        'Knowledge Management: knowledge bases contain articles; articles have ownership, workflow/state, visibility criteria, and feedback. Knowledge can support self-help and agent resolution.',
-        'Knowledge article lifecycle commonly includes drafting, review/approval, publishing, retirement, and periodic review. Access may depend on user criteria and knowledge-base permissions.',
-        'Service Catalog is a user-facing request experience. Catalogs contain categories and catalog items; items collect information through variables and can launch fulfillment.',
-        'Catalog variables capture request details. Common types include single-line text, multi-line text, select box, multiple choice, checkbox, reference, date/time, and other release-dependent types.',
-        'Variable Sets group reusable variables. UI policies and catalog client scripts can control variable visibility, mandatory state, and read-only behavior.',
-        'Request hierarchy: REQ (Request) groups the overall request; RITM (Requested Item) represents a requested catalog item; SCTASK (Catalog Task) is fulfillment work. One REQ can contain multiple RITMs; a RITM can generate multiple tasks.',
-        'Record Producer creates a record in a target table through a catalog-style form; it is not the same as a standard catalog item that fulfills a request.',
-        'Order Guide helps users order multiple related catalog items together. Distinguish it from a single catalog item.',
-        'Workflow Studio / Flow Designer builds automation with a trigger, conditions, actions, and flow logic. A flow can run from a record event, schedule, or other supported trigger.',
-        'Actions are reusable units of work; subflows package reusable process logic. Test flows with representative data and inspect execution details.',
-        'Approvals can be generated as part of a flow. Understand approver, approval record, approval state, rejection path, and what happens after approval.',
-        'Virtual Agent provides conversational self-service. Topics, utterances, conversation flow, and integrations can guide users through common tasks; capabilities depend on product configuration.'
-      ],
-      example: 'Employee requests a laptop: catalog item collects model, location, and justification → manager approval → procurement task → fulfillment task → requester notification. The overall request, requested item, and fulfillment tasks are distinct records.',
-      tip: 'Know the REQ → RITM → SCTASK relationship cold. It is one of the most useful ways to reason about catalog fulfillment.'
+      id: 'client-script-vs-business-rule',
+      pair: 'Client Script vs. Business Rule',
+      constraint: 'Browser UI events vs. server database operations',
+      first: {
+        name: 'Client Script',
+        when: 'Logic must run in the user’s browser immediately as they open (onLoad), edit a field (onChange / onCellEdit), or submit (onSubmit) a form.',
+        pdi: 'Form Header > Configure > Client Scripts',
+        caution: 'Only fires when a human interacts with a form/list in the UI. Never fires during an Import Set or inbound REST call.'
+      },
+      second: {
+        name: 'Business Rule',
+        when: 'Logic must run on the server when a record is displayed, queried, inserted, updated, or deleted—regardless of how the change arrived.',
+        pdi: 'Form Header > Configure > Business Rules',
+        caution: 'Uses server objects (current, previous, gs). Cannot directly manipulate browser popups/alerts while the user is typing.'
+      },
+      examHook: 'Ask: “Does it need to react before the user clicks Save?” Yes = Client Script. “Must it run on DB write / any channel?” Yes = Business Rule.'
     },
     {
-      title: '05 · Database management & platform security',
-      weight: '30% of CSA exam',
-      level: 'Domain 5 · Largest exam domain',
-      body: 'ServiceNow stores platform data in relational tables. Administrators must understand schema, references, inheritance, imports, CMDB quality, and access controls. This is the largest domain in the January 2026 blueprint.',
-      bullets: [
-        'Table: collection of records. Field: attribute/column. Record: one row. Dictionary: metadata that defines fields and table behavior.',
-        'Primary key: unique record identifier (commonly sys_id). Display value: human-readable value shown for a referenced record. Number fields may be readable identifiers but are not the underlying sys_id.',
-        'Reference field stores a relationship to another record. Reference qualifiers constrain which records can be selected. Dot-walking accesses fields on the referenced record.',
-        'Table extension: child tables inherit fields/behavior from parent tables. Task is a major base table; Incident, Problem, and Change Request extend Task. Understand inherited versus table-specific fields.',
-        'Schema Map visualizes tables and relationships. Use it to understand references and inheritance before designing a new table.',
-        'Application Access Controls (ACLs) govern who can perform operations such as create, read, write, and delete on tables/records and fields. Security is not simply hiding a field on a form.',
-        'ACL evaluation considers operation, table/record, and field context. Matching rules, roles, conditions, and scripts determine access. A user must satisfy the applicable access requirements; do not assume a UI policy is security.',
-        'Roles are assigned to users or groups and grant capabilities. Groups organize users and often receive roles; group membership can affect task assignment and access.',
-        'Least privilege: grant only the access required. Avoid broad admin roles for convenience. Test as a representative non-admin user.',
-        'Import Sets stage incoming data in import-set tables. A Transform Map maps source fields to target fields and controls how rows become target records.',
-        'Coalesce identifies a matching target record using one or more fields; when a match is found the transform updates it, otherwise it inserts (subject to transform configuration). Choose a stable unique key.',
-        'Field maps connect source fields to target fields. Transform scripts can adjust data during import. Transform events include onStart, onBefore, onAfter, and onComplete; use only when needed.',
-        'Import troubleshooting: verify source headers, data types, reference values, coalesce key, transform map, rejected rows, and transform history. A successful import does not automatically mean the data is correct.',
-        'CMDB stores Configuration Items (CIs) and relationships. A CI represents a component or service relevant to delivering/operating technology; examples include servers, applications, databases, network devices, and business services.',
-        'CSDM (Common Service Data Model) provides a standard model and guidance for organizing service-related data and relationships. It helps align CMDB records with business/application/technical services.',
-        'CMDB quality depends on completeness, correctness, compliance, and relationship health. Duplicate, stale, orphaned, or misclassified CIs reduce trust.',
-        'Identification and Reconciliation Engine (IRE) helps identify CIs and reconcile incoming data to reduce duplicates and control which sources can update attributes. Do not treat every import as a simple insert.',
-        'Security Center and platform security capabilities provide visibility and controls; available features depend on product and licensing. Shared responsibility means the provider secures the cloud service while customers remain responsible for their data, identities, access, configuration, and usage.'
-      ],
-      example: 'A CSV contains asset_tag, serial_number, model, and assigned_user. Load into an Import Set table, map fields through a Transform Map, coalesce on a governed unique identifier, validate reference fields, then verify the resulting CI records and relationships in the CMDB.',
-      tip: 'This domain is 30% of the published exam weighting. Prioritize table inheritance, reference fields, ACLs, Import Sets/Transform Maps/coalesce, CMDB, and CSDM.'
+      id: 'data-lookup-vs-script',
+      pair: 'Data Lookup vs. Client Script / Business Rule',
+      constraint: 'Declarative table-driven value mapping vs. custom conditional logic',
+      first: {
+        name: 'Data Lookup',
+        when: 'You need declarative, table-driven field setting (such as the Impact + Urgency → Priority matrix or Assignment Data Lookup) with zero scripting.',
+        pdi: 'All > System Policy > Rules > Data Lookup Definitions',
+        caution: 'Easy for admins to maintain by simply editing lookup table rows instead of touching code.'
+      },
+      second: {
+        name: 'Client Script / Business Rule',
+        when: 'The logic is conditional, algorithmic, or dynamic beyond simple table-value matching (e.g., date math, multi-table calculations, custom API checks).',
+        pdi: 'All > System Definition > Business Rules / Client Scripts',
+        caution: 'Hardcoding a priority matrix inside a script violates no-code best practices and makes future maintenance brittle.'
+      },
+      examHook: 'Whenever you see “Impact + Urgency sets Priority” or “no-code matrix lookup”, think Data Lookup Rules.'
     },
     {
-      title: '06 · Data migration, integration & controlled customization',
-      weight: '13% of CSA exam',
-      level: 'Domain 6',
-      body: 'This domain covers the mechanisms administrators use to control behavior, migrate configuration, and connect ServiceNow with other systems. The exam expects you to distinguish declarative configuration from scripts and understand safe promotion of changes.',
-      bullets: [
-        'UI Policy: client-side form behavior based on conditions; can make fields visible, mandatory, or read-only. It is primarily about the user interface.',
-        'Data Policy: enforces data rules more broadly, including non-form contexts depending on configuration, such as imports or web services. It is not merely a visual form rule.',
-        'Client Script: browser-side JavaScript that responds to form events such as onLoad, onChange, or onSubmit. Use for client interaction; do not rely on it as the only security/data-integrity control.',
-        'Business Rule: server-side logic that runs around database operations. Common timings include before, after, async, and display. Conditions determine when it runs.',
-        'Before Business Rule can modify the current record before it is saved. After runs after the database operation. Async runs in the background. Display runs before a form is presented and can populate g_scratchpad for client use.',
-        'Avoid recursive Business Rules and unnecessary database queries. Use conditions and guard clauses; understand current, previous, and changes in the context of the rule.',
-        'UI Action adds a button, link, or context menu action and may execute client-side, server-side, or both depending on configuration.',
-        'Flow Designer is generally preferred for many declarative process automations; Business Rules are suited to server-side record logic. Avoid using scripts when a supported configuration meets the need.',
-        'Scripting uses JavaScript. Common platform APIs include GlideRecord for querying/updating records, GlideSystem (gs) for system utilities, and GlideDateTime for date/time operations. API availability and behavior vary by execution context.',
-        'GlideRecord basics: instantiate for a table, addQuery conditions, query, iterate with next(), read fields, and update/insert deliberately. Never run broad updates without a tested filter and clear rollback plan.',
-        'Update Sets capture supported configuration changes for movement between instances. They are not a general data migration tool and do not capture every kind of record or artifact.',
-        'Typical Update Set process: create/select a set → make configuration changes → mark complete → retrieve on target → preview → resolve problems → commit. Preview before commit.',
-        'Do not make unrelated changes in one Update Set. Keep scope clear, use naming conventions, and validate dependencies and order of promotion.',
-        'Application Repository / source control and application deployment mechanisms may be used for scoped application development; know the difference from classic Update Sets.',
-        'Integrations connect ServiceNow to external systems using supported APIs and integration capabilities. REST is common; authentication, authorization, data mapping, error handling, rate limits, and monitoring matter.',
-        'Data migration is not just copying rows: map fields, preserve references, handle duplicates, transform formats, validate counts, and reconcile source-to-target results.'
-      ],
-      example: 'Requirement: when a high-priority incident is created, notify the on-call group and create a follow-up task. Consider a Flow Designer trigger and actions for orchestration. Use a Business Rule only if server-side record logic is specifically required. A UI Policy would not be the correct tool to enforce the server-side process.',
-      tip: 'A common exam trap is confusing UI Policy, Data Policy, Client Script, Business Rule, and Flow Designer. Memorize where each runs and what problem it solves.'
+      id: 'update-set-vs-import-set',
+      pair: 'Update Set vs. Import Set',
+      constraint: 'Promoting configuration changes vs. loading transactional data',
+      first: {
+        name: 'Update Set',
+        when: 'Moving configuration changes (forms, UI Policies, Business Rules, ACLs, catalog definitions, views) between instances (Dev → Test → Prod).',
+        pdi: 'All > System Update Sets > Local Update Sets',
+        caution: 'Does NOT capture transactional data (Users, Groups, Incidents, CIs, Knowledge articles, Scheduled Jobs).'
+      },
+      second: {
+        name: 'Import Set',
+        when: 'Loading external data records (Users, CIs, Incidents, Locations from Excel, CSV, XML, JSON, or JDBC) into a staging table, then transforming them into target tables.',
+        pdi: 'All > System Import Sets > Load Data',
+        caution: 'Uses Transform Maps + Coalesce keys to prevent duplicate records on re-imports.'
+      },
+      examHook: 'Configuration = Update Set. Data = Import Set (or XML Export/Import for small manual record transfers).'
     },
     {
-      title: '07 · Core ITSM process knowledge',
-      weight: 'Supporting platform knowledge',
-      level: 'Operational foundation',
-      body: 'The CSA is a platform administration exam, not a specialist ITIL exam, but you should understand the work objects and why organizations use them.',
-      bullets: [
-        'Incident Management restores normal service as quickly as possible after an unplanned interruption or reduction in service quality. Focus: restore service, communicate, record resolution.',
-        'Problem Management investigates underlying causes of incidents and reduces recurrence. A known error is a problem with a documented root cause/workaround.',
-        'Change Enablement/Change Management assesses, authorizes, schedules, and coordinates changes to reduce risk. Common change types include standard, normal, and emergency; exact process is configured.',
-        'Request Fulfillment handles user requests for services or information, often through the Service Catalog.',
-        'Knowledge Management captures reusable information to support self-service and agents.',
-        'Service Level Management defines service expectations. SLAs measure performance against commitments; schedules, conditions, pause conditions, and stop conditions matter.',
-        'Major Incident is a high-impact incident requiring coordinated response and communication. Priority is commonly derived from impact and urgency, but exact matrix is configurable.',
-        'Assignment group owns work as a team; assigned_to identifies the individual currently responsible. Work notes are internal; additional comments are generally customer-visible, subject to configuration.'
-      ],
-      example: 'A VPN outage generates many incidents. Incident Management restores access; Problem Management investigates the common cause; Change Enablement controls the permanent fix; Knowledge Management documents the workaround.',
-      tip: 'Incident = restore. Problem = understand/prevent recurrence. Change = control modification. Request = fulfill a user ask.'
+      id: 'catalog-trio',
+      pair: 'Order Guide vs. Record Producer vs. Catalog Item',
+      constraint: 'Multi-item bundle vs. simplified task creator vs. single fulfillment item',
+      first: {
+        name: 'Order Guide',
+        when: 'Bundling MULTIPLE related catalog items into one cohesive request using a Rule Base (e.g., New Hire Onboarding: laptop + badge + email + VPN).',
+        pdi: 'All > Service Catalog > Catalog Definitions > Order Guides',
+        caution: 'Creates one Request (REQ) containing multiple Requested Items (RITMs), one per included catalog item.'
+      },
+      second: {
+        name: 'Record Producer & Catalog Item',
+        when: 'Record Producer: Creates a task/record directly on a target table (e.g., Incident, HR Case, Change) via a simplified self-service form. Catalog Item: Requests a single product or service through standard fulfillment (REQ → RITM → SCTASK).',
+        pdi: 'All > Service Catalog > Catalog Definitions > Record Producers / Maintain Items',
+        caution: 'A Record Producer does NOT generate a REQ/RITM/SCTASK chain—it creates a direct record (like INC) in the mapped table.'
+      },
+      examHook: 'One item = Catalog Item. Many bundled items = Order Guide. Direct Incident/Task from portal = Record Producer.'
     },
     {
-      title: '08 · Administrator practice lab sequence',
-      weight: 'Hands-on readiness',
-      level: 'Build in a PDI',
-      body: 'The best preparation is to perform the tasks in a non-production Personal Developer Instance. Practice the action, inspect the record/table it creates, and verify the result using a second user or role where possible.',
-      bullets: [
-        'Lab A · Navigation: locate Incidents, open a record, personalize list columns, build a filter, save it, and add a favorite.',
-        'Lab B · Forms: configure a form layout, add a related list, create a template, and compare user personalization with shared configuration.',
-        'Lab C · Users/security: create a user, group, and role assignment; inspect role inheritance; configure a simple ACL in a safe test scope; test access as a non-admin.',
-        'Lab D · Data model: inspect Task → Incident inheritance, create a small scoped table, add fields and a reference, and view the Schema Map.',
-        'Lab E · Import: upload a small CSV, inspect the Import Set, create a Transform Map, map fields, configure coalesce, run the transform, and reconcile counts.',
-        'Lab F · Collaboration: create a report, add it to a dashboard, configure a notification, and inspect who receives it.',
-        'Lab G · Catalog: create a catalog item with variables, add a variable set, configure visibility/mandatory behavior, submit a request, and inspect REQ/RITM/SCTASK records.',
-        'Lab H · Automation: build a Flow Designer flow with a trigger, condition, approval, action, and notification; test it with sample records.',
-        'Lab I · Data quality: inspect CMDB CIs, relationships, duplicates, stale records, and identification/reconciliation behavior.',
-        'Lab J · Change promotion: create an Update Set, make a small configuration change, complete it, retrieve it in another instance if available, preview, resolve, and commit.'
-      ],
-      example: 'Use a repeatable lab note: objective → setup → exact clicks/configuration → expected result → evidence → what could go wrong → cleanup/reset.',
-      tip: 'Do not practice destructive changes in a production instance. Use a PDI or authorized development environment, and follow current platform instructions.'
+      id: 'dictionary-vs-override',
+      pair: 'Dictionary Entry vs. Dictionary Override',
+      constraint: 'Base field definition vs. child-table-only customization',
+      first: {
+        name: 'Dictionary Entry',
+        when: 'Defining a field’s core properties (type, max length, default value, reference table, mandatory, read-only) on the table where the field actually lives.',
+        pdi: 'Right-click Field Label > Configure Dictionary',
+        caution: 'Editing a Dictionary Entry on the parent Task table immediately changes that field for Incident, Problem, Change, and every other child table!'
+      },
+      second: {
+        name: 'Dictionary Override',
+        when: 'A child/extended table (e.g., Incident) needs to alter an inherited field’s behavior (default value, mandatory, read-only, reference qualifier, display value, attributes) WITHOUT altering the parent (Task) or sibling tables.',
+        pdi: 'Configure Dictionary (on inherited field) > Dictionary Overrides Related List',
+        caution: 'Only applies to tables that extend a parent table (such as task → incident / problem / change_request).'
+      },
+      examHook: 'If the scenario says “make Assigned to mandatory on Incident ONLY, without affecting Problem or Change”, the answer is always Dictionary Override.'
     },
     {
-      title: '09 · CSA exam blueprint, format, and readiness strategy',
-      weight: 'Exam preparation',
-      level: 'Put the domains together',
-      body: 'Use the official blueprint as the source of truth. The January 2026 mainline specification lists six domains and gives Database Management and Platform Security the largest share. This guide follows those published weights, but the blueprint explicitly says its listed sub-skills are not an exhaustive list.',
-      bullets: [
-        'Domain 1 · Platform Overview and Navigation — 7%.',
-        'Domain 2 · Instance Configuration — 10%.',
-        'Domain 3 · Configuring Applications for Collaboration — 20%.',
-        'Domain 4 · Self Service & Automation — 20%.',
-        'Domain 5 · Database Management and Platform Security — 30%.',
-        'Domain 6 · Data Migration and Integration — 13%.',
-        'Published exam format: 60 questions in 90 minutes. The blueprint describes single-answer multiple-choice and multiple-select questions; for multiple-select, select all required correct responses. The published specification states partial credit is not provided for those items.',
-        'Do not assume a universal 70% passing score. ServiceNow states that the cut score is not publicly shared and is not always 70%.',
-        'ServiceNow recommends its official Welcome to ServiceNow and ServiceNow Administration Fundamentals preparation. Hands-on instance experience and the current enrolled learning path matter.',
-        'Study proportionally to the published weights, but do not ignore small domains: a 7% domain still contributes questions and can distinguish a prepared candidate.',
-        'Use active recall: explain the purpose of each feature, where it runs (client/server/platform), what record/table it affects, and which alternative tool is commonly confused with it.',
-        'For every topic, pair a definition with a hands-on example. Build, inspect the resulting record, test permissions, and explain what would happen when the condition is false.',
-        'Before registering, verify exam availability, fees, retake rules, delivery options, and current blueprint in ServiceNow University. Exam logistics and pricing can change.'
-      ],
-      example: 'A good revision loop: 1) read one blueprint objective; 2) explain it without notes; 3) perform it in a PDI; 4) inspect the resulting record/configuration; 5) answer a scenario question; 6) write down the distinction you initially missed.',
-      tip: 'Do not memorize isolated definitions only. CSA questions often describe a situation and ask which platform feature is the best fit. Know the “why”, “where”, and “when” for each tool.'
+      id: 'flow-designer-vs-br',
+      pair: 'Flow Designer / Workflow Studio vs. Business Rule',
+      constraint: 'Declarative multi-step orchestration vs. synchronous record-level server logic',
+      first: {
+        name: 'Flow Designer / Workflow Studio',
+        when: 'Orchestrating multi-step business processes: approvals, waiting for conditions, creating fulfillment tasks, sending notifications, calling Integration Hub spokes, or reusing Subflows.',
+        pdi: 'All > Process Automation > Workflow Studio',
+        caution: 'Low-code/no-code standard that replaces legacy Workflow Editor; passes data cleanly between steps via Data Pills.'
+      },
+      second: {
+        name: 'Business Rule',
+        when: 'Fast, atomic record-level server validation, aborting an invalid DB write (`current.setAbortAction(true)`), populating `g_scratchpad` on Display, or filtering queries via Before Query.',
+        pdi: 'All > System Definition > Business Rules',
+        caution: 'Keep Business Rules lean and guarded with conditions; avoid multi-step approval workflows inside BR scripts.'
+      },
+      examHook: 'Multi-step process + approvals + catalog fulfillment = Flow Designer / Workflow Studio. Instant pre-save DB check or g_scratchpad = Business Rule.'
+    },
+    {
+      id: 'ui-policy-vs-acl',
+      pair: 'UI Policy vs. Access Control List (ACL)',
+      constraint: 'Visual form convenience vs. true server-enforced CRUD security',
+      first: {
+        name: 'UI Policy',
+        when: 'Improving form usability by hiding clutter or marking fields read-only/mandatory based on what a user picks on the screen.',
+        pdi: 'Form Header > Configure > UI Policies',
+        caution: 'Cosmetic only—users can still read/edit the field via list view, reports, REST API, or client devtools.'
+      },
+      second: {
+        name: 'Access Control List (ACL)',
+        when: 'Securing who is legally or operationally allowed to Create, Read, Write, or Delete a table or field across the entire ServiceNow platform.',
+        pdi: 'Elevate to security_admin > All > System Security > Access Control (ACL)',
+        caution: 'Enforced on the server before data is sent to the browser, list, report, or API.'
+      },
+      examHook: 'Whenever a question says “prevent unauthorized users from viewing/editing SSN or salary”, NEVER choose UI Policy or Client Script—always choose ACL.'
     }
   ],
-  comparisons: [
-    ['UI Policy', 'Client-side form behavior', 'Show/hide, mandatory, or read-only fields for a form condition.'],
-    ['Data Policy', 'Data integrity across supported entry paths', 'Enforce mandatory/read-only rules beyond only the visible form, depending on configuration.'],
-    ['Client Script', 'Browser-side JavaScript', 'React to onLoad, onChange, or onSubmit in the user interface.'],
-    ['Business Rule', 'Server-side record logic', 'Run before/after/async/display around record operations.'],
-    ['Flow Designer', 'Declarative workflow automation', 'Connect triggers, conditions, approvals, actions, and reusable subflows.'],
-    ['ACL', 'Authorization/security', 'Control who can create/read/write/delete a table or field. Not a cosmetic UI setting.'],
-    ['Transform Map', 'Import transformation', 'Map staged import-set fields to target table fields and determine insert/update behavior.'],
-    ['Update Set', 'Configuration migration', 'Move supported configuration changes between instances; not general bulk data migration.']
+
+  /* ========================================================================
+     02 // ORDER OF EXECUTION & EVALUATION RULES
+     ======================================================================== */
+  executionSequences: [
+    {
+      id: 'business-rule-timing',
+      code: 'SEQ A',
+      title: 'Business Rule Timing Sequence',
+      subtitle: 'Server-side execution around every form display and database write',
+      steps: [
+        {
+          step: '1. Display',
+          timing: 'Before the form loads in the browser',
+          detail: 'Runs after the record is read from the DB and right before the form is sent to the user’s browser. Use it to populate g_scratchpad with server data so Client Scripts don’t need extra server roundtrips.'
+        },
+        {
+          step: '2. Before',
+          timing: 'After submit/save, before the DB write',
+          detail: 'Runs immediately before the record is written to the database. Modify values on `current` directly WITHOUT calling `current.update()`. Also includes Before Query Business Rules to filter/hide records before returning a list.'
+        },
+        {
+          step: '3. After',
+          timing: 'Immediately after the DB write completes',
+          detail: 'Runs right after the record is saved. Use it to update related records on OTHER tables (e.g., updating a parent Problem from an Incident) or to fire events (`gs.eventQueue`) while the user waits.'
+        },
+        {
+          step: '4. Async',
+          timing: 'Queued in the background via Scheduler after save',
+          detail: 'Runs asynchronously after the transaction commits so the user gets their screen back instantly. Best for heavy calculations, outbound integrations, SLA updates, or bulk notifications.'
+        }
+      ],
+      mentalHook: 'Display (prep g_scratchpad) → Before (mutate current, NO current.update()) → After (update related records) → Async (heavy background work).'
+    },
+    {
+      id: 'acl-evaluation',
+      code: 'SEQ B',
+      title: 'Access Control List (ACL) Evaluation Order',
+      subtitle: 'Strict two-axis CRUD check (Create, Read, Write, Delete) — must pass EVERY required gate',
+      axes: [
+        {
+          heading: 'Axis 1 · Object Hierarchy (Must pass BOTH Level 1 AND Level 2)',
+          items: [
+            {
+              label: 'Level 1 → Table',
+              detail: 'ServiceNow checks the Table-level ACL first, walking from most specific to wildcard: `incident` → parent `task` → wildcard `*` (None). Most specific matching rule wins.'
+            },
+            {
+              label: 'Level 2 → Field',
+              detail: 'Next, it evaluates the Field-level ACL, again most specific to wildcard: `incident.short_description` → `incident.*` → `*.*`.'
+            }
+          ]
+        },
+        {
+          heading: 'Axis 2 · Three Required Gates Inside Each Matching ACL (ALL 3 must pass)',
+          items: [
+            {
+              label: 'Gate 1 → Roles',
+              detail: 'Does the user hold at least one role listed on the ACL? (If no roles are listed, this gate automatically passes.)'
+            },
+            {
+              label: 'Gate 2 → Condition',
+              detail: 'Does the current record satisfy the ACL’s condition builder filter? (If empty, passes.)'
+            },
+            {
+              label: 'Gate 3 → Script',
+              detail: 'Does the ACL script evaluate to `answer = true`? (If empty, passes.)'
+            }
+          ]
+        }
+      ],
+      mentalHook: 'Roles → Condition → Script. Multiple ACLs on the SAME object are OR (passing any one grants access at that level), but Table-level AND Field-level are both mandatory. Remember: elevate to security_admin to edit ACLs!'
+    },
+    {
+      id: 'import-set-coalesce',
+      code: 'SEQ C',
+      title: 'Import Set & Coalesce Collision Rule',
+      subtitle: 'Safe staging pipeline for bulk external data ingestion',
+      steps: [
+        {
+          step: '1. Data Source',
+          timing: 'External input feed',
+          detail: 'A file upload (CSV, Excel, XML, JSON) or external connection (JDBC, HTTP, LDAP) feeds raw records into ServiceNow.'
+        },
+        {
+          step: '2. Import Set Table',
+          timing: 'Temporary staging buffer',
+          detail: 'Raw source rows land safely in a temporary staging table (extending `sys_import_set_row`) so bad data never corrupts live production tables directly.'
+        },
+        {
+          step: '3. Transform Map',
+          timing: 'Column-to-field mapping & scripts',
+          detail: 'Maps staging columns to target table fields (Auto Map Matching Fields or Mapping Assist) and optionally runs transform scripts (`onStart`, `onBefore`, `onAfter`, `onComplete`).'
+        },
+        {
+          step: '4. Coalesce Key',
+          timing: 'Unique match decision gate',
+          detail: 'Match found on Coalesce field(s)? → UPDATE the existing target record. No match found? → INSERT a brand-new record. If NO coalesce field is set, ServiceNow ALWAYS inserts new records—creating duplicates on every re-run!'
+        }
+      ],
+      mentalHook: 'Data Source → Import Set Table → Transform Map → Coalesce (Match = UPDATE, No Match = INSERT, No Coalesce = DUPLICATES).'
+    },
+    {
+      id: 'update-set-lifecycle',
+      code: 'SEQ D',
+      title: 'Update Set Promotion Lifecycle (Dev → Test → Prod)',
+      subtitle: 'Exact 5-stage configuration migration sequence tested on the CSA',
+      steps: [
+        {
+          step: '1. In Progress',
+          timing: 'Active capture in Dev',
+          detail: 'Create and select your Local Update Set (never build inside the Default set!). All supported configuration changes are tracked as Customer Updates (`sys_update_xml`).'
+        },
+        {
+          step: '2. Complete',
+          timing: 'Frozen & ready to pull',
+          detail: 'Switch State from In Progress to Complete when work is finished. Never reopen a Completed set after it has been retrieved—create a new Update Set for follow-up fixes.'
+        },
+        {
+          step: '3. Retrieved',
+          timing: 'Pulled into Target instance',
+          detail: 'From the target instance (`All > System Update Sets > Update Sources`), pull Completed Update Sets over from Dev into Retrieved Update Sets.'
+        },
+        {
+          step: '4. Previewed',
+          timing: 'Collision & dependency check',
+          detail: 'Run Preview Update Set to detect missing references, newer target timestamps, or skipped records. Resolve every preview error (Accept remote update or Skip) before committing.'
+        },
+        {
+          step: '5. Committed',
+          timing: 'Applied live in Target',
+          detail: 'Commit applies the verified configuration changes to the target instance. Related sets can be grouped using Update Set Batching to preserve deployment order.'
+        }
+      ],
+      mentalHook: 'In Progress → Complete → Retrieved → Previewed → Committed. Always Preview before Commit; never use Update Sets to move business data.'
+    },
+    {
+      id: 'catalog-hierarchy',
+      code: 'SEQ E',
+      title: 'Service Catalog 3-Step Fulfillment Hierarchy',
+      subtitle: 'One-to-many record chain generated when a user submits a Catalog Item or Order Guide',
+      steps: [
+        {
+          step: '1. Request (REQ)',
+          timing: 'Table: sc_request · Order header',
+          detail: 'The top-level shopping cart / order wrapper (e.g., `REQ0010042`). One REQ can hold one or many Requested Items.'
+        },
+        {
+          step: '2. Requested Item (RITM)',
+          timing: 'Table: sc_req_item · Individual item ordered',
+          detail: 'Represents each specific catalog item inside the request (e.g., MacBook Pro, Monitor, VPN Access), storing its captured Variables and triggering its Flow Designer fulfillment flow & approvals.'
+        },
+        {
+          step: '3. Catalog Task (SCTASK)',
+          timing: 'Table: sc_task · Fulfillment team work',
+          detail: 'Actionable work assignments spawned by each RITM for fulfillment groups (e.g., Procurement orders hardware, Desktop Support images laptop, Security provisions access).'
+        }
+      ],
+      mentalHook: '1 REQ → many RITMs → many SCTASKs. Contrast with a Record Producer, which bypasses REQ/RITM/SCTASK and creates a target task record (like INC) directly.'
+    }
   ],
-  glossary: [
-    ['Instance', 'A ServiceNow environment with its own URL, data, configuration, and applications.'],
-    ['Application', 'A collection of platform capabilities for a business purpose.'],
-    ['Module', 'A navigable entry within an application.'],
-    ['Table', 'A structured collection of records.'],
-    ['Record', 'One row in a table.'],
-    ['Field', 'A data attribute/column on a table.'],
-    ['sys_id', 'The unique 32-character identifier commonly used to identify a record.'],
-    ['Reference field', 'A field that points to a record in another table.'],
-    ['Dot-walking', 'Accessing fields through a reference, such as caller.department.'],
-    ['ACL', 'Access Control rule that governs an operation on a table/record/field.'],
-    ['Import Set', 'A staging area/table for data being imported.'],
-    ['Transform Map', 'Rules that map import-set data into a target table.'],
-    ['Coalesce', 'A matching rule used to decide whether an import updates an existing record or inserts a new one.'],
-    ['CI', 'Configuration Item: a component or service tracked in the CMDB.'],
-    ['CMDB', 'Configuration Management Database containing CIs and their relationships.'],
-    ['CSDM', 'Common Service Data Model: standard guidance for organizing service-related data.'],
-    ['REQ / RITM / SCTASK', 'Request / Requested Item / Catalog Task in catalog fulfillment.'],
-    ['PDI', 'Personal Developer Instance for learning and non-production experimentation.'],
-    ['Update Set', 'A container for supported configuration changes moved between instances.'],
-    ['Scope', 'An application boundary that helps isolate application artifacts and access.'],
-    ['SLA', 'Service Level Agreement measurement against a defined service commitment.'],
-    ['Business Rule', 'Server-side script/logic that runs around record database operations.']
+
+  /* ========================================================================
+     03 // EXACT SERVICENOW TERMINOLOGY, NAVIGATION TRAILS & SHORTCUTS
+     ======================================================================== */
+  navTrails: [
+    {
+      feature: 'Email Notifications',
+      path: 'All > System Notification > Email > Notifications',
+      anchor: 'Three required tabs: When to send (trigger/condition), Who will receive (users/groups/fields), and What it will contain (subject, message body, templates). Triggered by Record Insert/Update or an Event.',
+      domain: 'Domain 3 · Collaboration'
+    },
+    {
+      feature: 'Visual Task Boards (VTBs)',
+      path: 'All > Self-Service > Visual Task Boards',
+      anchor: 'Three board types: Freeform (manual lanes, not bound to table field values), Data-Driven (lanes stay synced directly to a table field like State/Priority), and Flexible (guided/mixed lane structure).',
+      domain: 'Domain 3 · Collaboration'
+    },
+    {
+      feature: 'Service Catalog & User Criteria',
+      path: 'All > Service Catalog > Catalog Definitions',
+      anchor: 'Control who can see or request items with User Criteria (Available For / Not Available For). Fulfillment hierarchy: Request (REQ) → Requested Item (RITM) → Catalog Task (SCTASK). Reuse fields with Variable Sets.',
+      domain: 'Domain 4 · Self-Service'
+    },
+    {
+      feature: 'Knowledge Management',
+      path: 'All > Knowledge > Administration',
+      anchor: 'Articles (`kb_knowledge`) live inside Knowledge Bases, organized into Categories. Access is governed by User Criteria (Can Read / Can Contribute). Uses approval workflows to Publish and Retire articles.',
+      domain: 'Domain 4 · Self-Service'
+    },
+    {
+      feature: 'Update Sets',
+      path: 'All > System Update Sets > Local Update Sets',
+      anchor: 'Lifecycle: In Progress → Complete → Retrieved → Previewed → Committed. Always check your active Update Set picker before configuring. Does NOT capture transactional data (Users, Groups, Incidents, KB articles).',
+      domain: 'Domain 6 · Migration'
+    },
+    {
+      feature: 'CMDB & CSDM',
+      path: 'All > Configuration > CI Class Manager',
+      anchor: 'CI = physical, logical, or conceptual asset tracked in the CMDB. Base tables: `cmdb_ci` (CIs) and `cmdb_rel_ci` (relationships). CSDM is the standard data model blueprint; IRE deduplicates incoming CI data; Dependency Views visualizes upstream/downstream impact.',
+      domain: 'Domain 5 · DB & Security'
+    },
+    {
+      feature: 'Workflow Studio / Flow Designer',
+      path: 'All > Process Automation > Workflow Studio',
+      anchor: 'Replaces legacy Workflow Editor. Core building blocks: Trigger + Actions (plus reusable Subflows and Integration Hub Spokes). Values pass between steps via Data Pills.',
+      domain: 'Domain 4 · Automation'
+    },
+    {
+      feature: 'Users, Groups & Roles',
+      path: 'All > User Administration',
+      anchor: 'Best practice: Assign Roles to Groups (`sys_user_group`), and put Users (`sys_user`) into Groups—never assign roles directly to individual users. Removing a user from a group automatically strips inherited roles.',
+      domain: 'Domain 5 · DB & Security'
+    },
+    {
+      feature: 'Plugins',
+      path: 'All > System Definition > Plugins',
+      anchor: 'Extends instance features and applications. Some plugins are free/self-activatable; others require a paid subscription or HI / Now Support activation. Treat activation as a governed, irreversible change.',
+      domain: 'Domain 2 · Instance Config'
+    },
+    {
+      feature: 'Access Control (ACL)',
+      path: 'All > System Security > Access Control (ACL)',
+      anchor: 'Requires elevating to the `security_admin` role first (User Menu > Elevate Role). Enforces CRUD at Table level then Field level through Roles → Condition → Script.',
+      domain: 'Domain 5 · DB & Security'
+    },
+    {
+      feature: 'Import Sets & Transform Maps',
+      path: 'All > System Import Sets > Load Data',
+      anchor: 'Stage external CSV/Excel/XML/JDBC data into an Import Set table, then map to the target table via a Transform Map with a Coalesce key to update matches instead of creating duplicates.',
+      domain: 'Domain 5 · DB & Security'
+    },
+    {
+      feature: 'System Properties & Branding',
+      path: 'All > System Properties > Basic Configuration UI16',
+      anchor: 'Centralized platform configuration (`sys_properties.list`) controlling banners, themes, date formats, email sending, and feature toggles across the instance.',
+      domain: 'Domain 2 · Instance Config'
+    }
   ],
+  filterShortcuts: [
+    ['<table>.list', 'Opens the table’s list view in the current content pane (e.g., `incident.list`).'],
+    ['<table>.LIST', 'Uppercase suffix opens the table’s list view in a BRAND-NEW browser tab (e.g., `sys_user.LIST`).'],
+    ['<table>.form / .FORM', 'Opens a blank New Record form for that table (lowercase = same tab, uppercase = new tab).'],
+    ['<table>.config', 'Opens the Table Configuration dashboard showing ALL Business Rules, Client Scripts, UI Policies, UI Actions, Dictionary Entries, and ACLs for that table in one place!'],
+    ['<table>.filter', 'Opens a blank filter builder without loading records first—essential for huge tables like `syslog` or `task`.'],
+    ['<table>.do', 'Navigates directly to a new form record (same behavior as `.form`).']
+  ],
+
+  /* ========================================================================
+     04 // THE 6 CORE CSA EXAM DOMAINS (JAN 2026 WEIGHTS + PDI DRILLS)
+     ======================================================================== */
+  domains: [
+    {
+      num: '01',
+      title: 'Platform Overview & Navigation',
+      weight: '7% of CSA exam',
+      level: 'Domain 1',
+      mentalHook: 'Next Experience UI (All, Favorites, History, Workspaces), Global Search, Impersonation, Application Scope, and List vs. Form shortcuts.',
+      body: 'ServiceNow is a cloud platform built on a single relational data model where work flows through configurable applications, modules, lists, forms, and workspaces. Know exact Next Experience vocabulary and how to verify access safely.',
+      bullets: [
+        'Next Experience Unified Navigation: All menu (applications & modules), Favorites (saved shortcuts), History (recent records/pages), and Workspaces (agent-focused multi-tab environments).',
+        'Application vs. Module: An Application groups related capabilities for a business function (e.g., Incident); a Module is a single clickable link inside it (e.g., Open, Create New).',
+        'Global Search & Filter Navigator: Global Search locates records across indexed tables (still governed by ACLs); Filter Navigator filters All menu modules and accepts `.list`, `.LIST`, `.config`, `.form`, and `.filter` shortcuts.',
+        'Impersonation: Lets admins test what another user sees and can do without knowing their password. Logged in the system log; note that Impersonation does not automatically grant elevated `security_admin` rights.',
+        'Application Scope: Isolates custom or store app artifacts from Global scope and controls cross-scope read/write/script permissions. Always check your Scope picker alongside your Update Set picker.',
+        'List vs. Form anatomy: Lists display multiple rows from one table (breadcrumbs, filter builder, column context menu, list controls); Forms display one record (header, fields, sections, activity stream, related lists).'
+      ],
+      pdiDrill: 'In your PDI: type `incident.config` in the All filter to inspect all rules on Incident, then type `incident.LIST` to open it in a new tab, then impersonate `Abel Tuter` (non-admin) and notice which modules vanish.',
+      tip: 'Exam wording loves testing exact terms: Application ≠ Module, List ≠ Form, Record = row, Field = column.'
+    },
+    {
+      num: '02',
+      title: 'Instance Configuration',
+      weight: '10% of CSA exam',
+      level: 'Domain 2',
+      mentalHook: 'Branding/themes, System Properties, Personalize vs. Configure vs. Customize, Form Designer/Layout, List Layout, Related Lists, and Plugins.',
+      body: 'Instance configuration governs shared appearance, layouts, properties, and activated capabilities. The CSA tests whether you know WHO a change impacts and WHETHER an Update Set captures it.',
+      bullets: [
+        'Personalize vs. Configure vs. Customize: Personalize = only you (gear icon, NOT in Update Set). Configure = all users via platform tools (IN Update Set). Customize = editing OOTB scripts/code (creates upgrade skip debt).',
+        'Form Designer vs. Form Layout: Form Designer provides drag-and-drop field/section layout and lets you create new fields on the fly; Form Layout uses a slushbucket to order existing fields and create sections/annotations.',
+        'List Layout & Related Lists: Configure > List Layout sets default columns for all users (unless they personally overrode via gear icon). Configure > Related Lists adds child/M2M tabs at the bottom of a form.',
+        'Branding & System Properties: `All > System Properties` (`sys_properties.list`) centralizes instance-wide settings, banners, themes, and email toggles.',
+        'Installing Plugins (`All > System Definition > Plugins`): Extends features with new tables, modules, roles, and flows. Check dependencies and licensing/entitlements—some are free, others require paid subscription or Now Support activation, and plugins generally cannot be uninstalled.'
+      ],
+      pdiDrill: 'In your PDI: click the gear icon on Incident list to add a column (Personalize), then impersonate another user to verify they do NOT see it. Next, use Column Context Menu > Configure > List Layout to add a column for everyone.',
+      tip: 'Before making any UI tweak, ask: “Should only I see this, or every user?” That immediately picks Personalize vs. Configure.'
+    },
+    {
+      num: '03',
+      title: 'Configuring Applications for Collaboration',
+      weight: '20% of CSA exam',
+      level: 'Domain 3',
+      mentalHook: 'Task hierarchy, Assignment Rules, SLAs, Email Notifications (3 tabs), Activity Stream, Visual Task Boards (Freeform / Data-Driven / Flexible), and Reports/Dashboards.',
+      body: 'Collaboration tools turn raw records into coordinated team work. Know how Task inheritance works, how work is routed and timed, how notifications fire, and how reports are shared.',
+      bullets: [
+        'Task Table Hierarchy: `task` is the foundational parent table; `incident`, `problem`, `change_request`, `sc_req_item`, and `sc_task` extend it and inherit fields like `number`, `state`, `priority`, `assignment_group`, `assigned_to`, and `short_description`.',
+        'Assignment Rules & Data Lookup: Automatically populate `assignment_group` or `assigned_to` (or Priority from Impact + Urgency) declaratively when conditions match. Know Assignment Group (team) vs. Assigned to (individual).',
+        'Activity Stream: `Work notes` (yellow/internal — fulfillers only) vs. `Additional comments` (customer-visible). Filterable directly in the activity formatter.',
+        'Email Notifications (`All > System Notification > Email > Notifications`): Always memorize the 3 required tabs — **When to send**, **Who will receive**, and **What it will contain**. Can trigger on Record Insert/Update or an Event.',
+        'Visual Task Boards (`All > Self-Service > Visual Task Boards`): Three exact types — **Freeform** (manual lanes), **Data-Driven** (synced to table fields like State/Priority), and **Flexible** (guided/mixed).',
+        'SLAs: Track elapsed commitment time using Start, Pause, Stop, and Reset conditions plus a Business Schedule (e.g., 8–5 weekdays excluding holidays). Distinguish SLA Definition vs. Task SLA record.',
+        'Reports & Dashboards: Reports aggregate/visualize one table (list, bar, pie, time series, single score) and support **Sharing** (specific users/groups/roles) vs. **Publishing** (public URL if permitted). Dashboards combine multiple reports/widgets for an audience.'
+      ],
+      pdiDrill: 'In your PDI: open `All > System Notification > Email > Notifications`, open “Incident commented”, and inspect all 3 tabs. Then create a Data-Driven VTB from an Incident list column header (right-click State > Show Visual Task Board).',
+      tip: 'Dot-walking follows a reference field (e.g., `Caller.Department` or `Assignment group.Manager`) in filters, lists, and notifications without creating new database columns.'
+    },
+    {
+      num: '04',
+      title: 'Self-Service & Automation',
+      weight: '20% of CSA exam',
+      level: 'Domain 4',
+      mentalHook: 'Knowledge Management (KBs, User Criteria, workflows), Service Catalog (Items, Variables, Variable Sets, Order Guides, Record Producers, REQ → RITM → SCTASK), and Workflow Studio / Flow Designer.',
+      body: 'Self-service deflects tickets through Knowledge and standardizes requests through the Service Catalog, while Workflow Studio / Flow Designer automates approvals, tasks, and integrations declaratively.',
+      bullets: [
+        'Knowledge Management (`All > Knowledge > Administration`): Articles live inside Knowledge Bases and are organized into Categories. Visibility & authoring are controlled by **User Criteria** (**Can Read** / **Can Contribute**). Lifecycle uses workflows to Draft → Review → **Publish** → **Retire**.',
+        'Service Catalog (`All > Service Catalog > Catalog Definitions`): Organizes Categories and Catalog Items. Visibility is controlled by **User Criteria** (**Available For** / **Not Available For**).',
+        'Catalog Items vs. Order Guides vs. Record Producers: Catalog Item = single product/service (REQ → RITM → SCTASK). Order Guide = bundles multiple catalog items into one request (e.g., New Hire Onboarding). Record Producer = simplified form that creates a task/record directly (e.g., Incident).',
+        'Variables & Variable Sets: Variables capture request answers (Reference, Select Box, Single Line Text, CheckBox, Date). Variable Sets package reusable groups of variables across multiple items; Catalog UI Policies & Catalog Client Scripts control their behavior.',
+        'Three-Step Request Hierarchy: **REQ** (`sc_request`) → **RITM** (`sc_req_item`) → **SCTASK** (`sc_task`). One REQ can hold many RITMs, and each RITM can spawn many SCTASKs.',
+        'Workflow Studio / Flow Designer (`All > Process Automation > Workflow Studio`): Modern replacement for legacy Workflow Editor. Built from **Trigger** + **Actions** (+ reusable **Subflows** & Integration Hub **Spokes**). Passes values dynamically using **Data Pills**.'
+      ],
+      pdiDrill: 'In your PDI: submit an item from the Service Portal, then search the resulting `REQ` number in the backend and trace down the related lists from `REQ` → `RITM` → `SCTASK` and view the Flow execution context.',
+      tip: 'Remember which User Criteria labels belong where: Knowledge = Can Read / Can Contribute. Service Catalog = Available For / Not Available For.'
+    },
+    {
+      num: '05',
+      title: 'Database Management & Platform Security',
+      weight: '30% of CSA exam · LARGEST DOMAIN',
+      level: 'Domain 5 · High Priority',
+      mentalHook: 'Schema & Extensions (sys_id 32-char GUID), Dictionary & Overrides, Import Sets & Coalesce, CMDB & CSDM, Users/Groups/Roles, ACLs (Table → Field; Roles → Condition → Script), Security Center & Shared Responsibility.',
+      body: 'At 30% of the entire CSA exam, this is the make-or-break domain. Master table inheritance, exact ACL evaluation order, Import Set Coalesce rules, Group-based role inheritance, and CMDB/CSDM fundamentals.',
+      bullets: [
+        'Table Schema & Extensions: Tables hold Records (rows) made of Fields (columns). Every record has a unique 32-character GUID (`sys_id`) that never repeats. Child tables extend Parent tables (e.g., `incident` extends `task`). Use **Schema Map** to visualize inheritance and references.',
+        'Dictionary & Dictionary Overrides: Dictionary Entry defines a field on its home table. Dictionary Override lets a child table (e.g., `incident`) change default value, mandatory, read-only, display value, or reference qualifier of an inherited `task` field without altering `task` or sibling tables.',
+        'Import Sets & Transform Maps (`All > System Import Sets`): Pipeline is **Data Source → Import Set Table (staging) → Transform Map → Target Table**. **Coalesce** checks for a unique match: Match = UPDATE, No Match = INSERT, No Coalesce = ALWAYS INSERTS DUPLICATES.',
+        'CMDB & CSDM (`All > Configuration > CI Class Manager`): CI = physical, logical, or conceptual asset. Base tables: `cmdb_ci` (CIs) and `cmdb_rel_ci` (relationships). **CSDM** is the standard data model blueprint; **Dependency Views** maps impact; **IRE** (Identification and Reconciliation Engine) prevents duplicates.',
+        'Users, Groups & Roles (`All > User Administration`): Golden rule — **Assign Roles to Groups, and add Users to Groups** (never assign roles directly to individual users). Removing a user from a group automatically revokes those inherited roles.',
+        'ACLs (`All > System Security > Access Control (ACL)`): Elevate to `security_admin` first. Checks **Table-level** (`incident` → `task` → `*`) AND **Field-level** (`incident.short_description` → `incident.*` → `*.*`). Inside each matching ACL, user must pass ALL 3 gates: **Roles → Condition → Script (`answer = true`)**.',
+        'Security Center & Shared Responsibility Model: ServiceNow secures the cloud infrastructure, platform availability, and core software; the customer owns data classification, identity/access hygiene, ACL configuration, and safe usage.'
+      ],
+      pdiDrill: 'In your PDI: elevate to `security_admin`, open `incident.config` > Access Controls, and trace a Read ACL on `incident` vs `incident.short_description`. Then run `Load Data` with a 3-row CSV twice—once without Coalesce (watch duplicates appear!) and once with Coalesce enabled.',
+      tip: 'If a user passes a Field ACL (`incident.short_description`) but FAILS the Table ACL (`incident`), they still get DENIED. Both Table-level and Field-level must pass!'
+    },
+    {
+      num: '06',
+      title: 'Data Migration, Integration & Controlled Customization',
+      weight: '13% of CSA exam',
+      level: 'Domain 6',
+      mentalHook: 'Update Sets (configuration never data; Preview & Commit; Batching), Application Repository, Client vs. Server scripting boundaries, and high-level integrations (REST/SOAP, MID Server, Integration Hub).',
+      body: 'Controls how changes are built without breaking upgrades, how configuration moves cleanly from Dev → Test → Prod, and how ServiceNow talks to external enterprise systems.',
+      bullets: [
+        'Update Sets (`All > System Update Sets > Local Update Sets`): Moves **configuration** changes (forms, scripts, UI policies, Business Rules, ACLs) between instances. NEVER captures transactional data (Users, Groups, Incidents, KB articles).',
+        'Update Set 5-Stage Lifecycle: **In Progress → Complete → Retrieved → Previewed → Committed**. Always Preview and resolve collisions before Commit; use **Update Set Batching** to promote related sets together in sequence.',
+        'Application Repository & Source Control: Used for publishing and deploying **scoped applications** across instances (and linking to Git repositories), separate from classic global Update Sets.',
+        'Client vs. Server Automation & Debugging: Client-side = UI Policy, Client Script (`onLoad`, `onChange`, `onSubmit`, `onCellEdit`), Field Watcher. Server-side = Business Rule (`Display → Before → After → Async`), Data Policy, ACL, Flow Designer. Never put `current.update()` in a Before or After Business Rule!',
+        'UI Actions: Buttons, links, or context menu entries on forms/lists that can execute client-side, server-side, or both depending on the `Client` checkbox.',
+        'Integrations Overview: Inbound/outbound **REST & SOAP** web services, **Integration Hub Spokes** (reusable Flow Designer actions for Slack, Jira, AD, etc.), and the **MID Server** (Java app running inside your private network to securely connect on-prem systems/Discovery behind a firewall without opening inbound firewall ports).'
+      ],
+      pdiDrill: 'In your PDI: create a new Local Update Set, make a small Form Layout tweak on Incident, inspect the `Customer Updates` related list to see it captured, then create a new test Incident record and verify the Incident record is NOT captured in the Update Set.',
+      tip: 'Quick debug compass: wrong value *before* clicking Save = inspect Client-side (UI Policy / Client Script / Field Watcher). Fails *after* clicking Save = inspect Server-side (Business Rule / Data Policy / ACL).'
+    }
+  ],
+
+  /* ========================================================================
+     05 // CLASSIC EXAM TRAPS & GOLDEN RULES
+     ======================================================================== */
+  traps: [
+    {
+      code: 'TRAP 01',
+      rule: 'Never put `current.update()` in a Before or After Business Rule',
+      why: 'In a Before Business Rule, ServiceNow is already about to save `current` automatically—calling `current.update()` is redundant and triggers recursive loops. In an After Business Rule, calling `current.update()` saves the same record again and can launch an infinite loop.',
+      fix: 'In a Before BR, simply assign `current.field = value;` and let the platform commit it. In an After BR, only call `.update()` on *related* GlideRecords from other tables.'
+    },
+    {
+      code: 'TRAP 02',
+      rule: 'Update Sets do NOT capture transactional data',
+      why: 'Users, Groups, Incidents, Problems, CIs, and Knowledge articles are **data**, not configuration—even if you create them while your Update Set is active.',
+      fix: 'Use **Update Sets** for configuration (forms, scripts, rules, ACLs). Use **Import Sets** (with Transform Maps + Coalesce) or XML Export/Import to move data.'
+    },
+    {
+      code: 'TRAP 03',
+      rule: 'Check the exact Table, Field, and Audience wording in every question',
+      why: 'CSA questions hinge on single words: `task` (parent) vs. `incident` (child) signals Dictionary Entry vs. Dictionary Override; “all users” vs. “my view” signals Configure vs. Personalize.',
+      fix: 'Underline three nouns mentally before picking an answer: (1) Which table? (2) Who is affected? (3) Does data arrive only via browser form or also via API/Import?'
+    },
+    {
+      code: 'TRAP 04',
+      rule: 'Wrong before saving = Client-side · Fails after saving = Server-side',
+      why: 'Candidates waste time debugging Business Rules when a form field flips immediately on load, or debugging UI Policies when an import fails validation.',
+      fix: 'Before save → debug **UI Policy, Client Script, Field Watcher**. After save / across imports → debug **Business Rule, Data Policy, ACL**.'
+    },
+    {
+      code: 'TRAP 05',
+      rule: 'Every record has a unique 32-character `sys_id` (not `number`)',
+      why: 'Human-readable numbers (`INC0010001`) are display identifiers and can theoretically be configured or duplicated across tables, whereas `sys_id` is the globally unique 32-character GUID primary key.',
+      fix: 'Reference fields actually store the target record’s 32-character `sys_id` in the database while showing its **Display Value** on screen.'
+    },
+    {
+      code: 'TRAP 06',
+      rule: 'Role inheritance flows down through Groups — never assign directly to Users',
+      why: 'Assigning roles directly to individual user records creates audit nightmares and leaves orphaned permissions when people change teams.',
+      fix: 'Grant **Roles to Groups**, add **Users to Groups**. Removing a user from a group automatically revokes every inherited role cleanly.'
+    },
+    {
+      code: 'TRAP 07',
+      rule: 'Three-step Service Catalog hierarchy: 1 REQ → many RITMs → many SCTASKs',
+      why: 'Exam questions frequently swap RITM and SCTASK or confuse a Record Producer with a Catalog Item.',
+      fix: '`REQ` = overall order; `RITM` = each requested item; `SCTASK` = fulfillment task. Remember: a **Record Producer** skips REQ/RITM/SCTASK and creates a target record (like an Incident) directly.'
+    },
+    {
+      code: 'TRAP 08',
+      rule: 'Hiding a field with a UI Policy is NOT security',
+      why: 'UI Policies only run in the browser form; data is still accessible via list view, reports, exports, and REST APIs unless blocked on the server.',
+      fix: 'Always choose **ACLs** (`Table → Field`, `Roles → Condition → Script`) for data protection, and remember you must elevate to `security_admin` to edit them.'
+    },
+    {
+      code: 'TRAP 09',
+      rule: 'No Coalesce field on a Transform Map = guaranteed duplicates on re-run',
+      why: 'Without at least one Coalesce field, ServiceNow has no match key to check target records and inserts every staged row as a brand-new record.',
+      fix: 'Set `Coalesce = true` on a stable unique identifier (e.g., `email`, `user_name`, `serial_number`, or `asset_tag`).'
+    },
+    {
+      code: 'TRAP 10',
+      rule: 'No partial credit on multi-select items & cut score is not always 70%',
+      why: 'Rushing “Select 2” or “Select 3” questions loses the entire point if even one checkbox is off, and assuming a fixed 70% pass mark can cause under-preparation.',
+      fix: 'Count how many answers the prompt asks for, eliminate look-alikes using exact constraints, and aim for 85%+ across all 6 domains in practice.'
+    }
+  ],
+
+  /* ========================================================================
+     06A // DAILY 60-SECOND SELF-CHECK (MENTAL FLASHCARDS)
+     (Cards 1–7 match the Daily Recall Sheet verbatim + 11 expounded high-yield cards)
+     ======================================================================== */
+  flashcards: [
+    {
+      id: 'fc-01',
+      tag: 'DAILY CORE · EXECUTION',
+      q: 'What are the four Business Rule timings in order, and which one uses g_scratchpad?',
+      a: 'Display → Before → After → Async. Display runs before the form loads and uses g_scratchpad to hand server data to Client Scripts without extra server calls.'
+    },
+    {
+      id: 'fc-02',
+      tag: 'DAILY CORE · SECURITY',
+      q: 'What are the three ACL evaluation gates, and which two levels are checked?',
+      a: 'Gates: Roles → Condition → Script (answer = true). Levels: Table-level first (incident → task → *), then Field-level (incident.short_description → incident.* → *.*). You must pass BOTH levels.'
+    },
+    {
+      id: 'fc-03',
+      tag: 'DAILY CORE · IMPORTS',
+      q: 'What happens during an Import Set transform when no Coalesce field is set?',
+      a: 'ServiceNow has no unique match key to check, so it always inserts a brand-new record—creating duplicates every time the import is re-run.'
+    },
+    {
+      id: 'fc-04',
+      tag: 'DAILY CORE · COLLABORATION',
+      q: 'What are the three required tabs on an Email Notification record?',
+      a: 'When to send (the trigger/condition), Who will receive (the audience), and What it will contain (subject + message body).'
+    },
+    {
+      id: 'fc-05',
+      tag: 'DAILY CORE · TOOL BOUNDARY',
+      q: 'How do you tell the difference between a UI Policy and a Data Policy in one sentence?',
+      a: 'A UI Policy only rules the screen (browser form—Mandatory, Read-only, Visible), while a Data Policy rules the data everywhere it enters (forms, imports, APIs, mobile—Mandatory & Read-only).'
+    },
+    {
+      id: 'fc-06',
+      tag: 'DAILY CORE · CATALOG',
+      q: 'What is the difference between Order Guide, Record Producer, and Catalog Item?',
+      a: 'Catalog Item = one product/service you order (REQ → RITM → SCTASK); Order Guide = a bundle of multiple items in one request (like onboarding); Record Producer = a friendly form that creates a task record directly (like an Incident).'
+    },
+    {
+      id: 'fc-07',
+      tag: 'DAILY CORE · MIGRATION',
+      q: 'What are the five stages of an Update Set moving from Dev to Prod?',
+      a: 'In Progress → Complete → Retrieved → Previewed → Committed.'
+    },
+    {
+      id: 'fc-08',
+      tag: 'EXPOUNDED · SCHEMA',
+      q: 'When do you use a Dictionary Override instead of editing a Dictionary Entry?',
+      a: 'Use a Dictionary Override when a child/extended table (like Incident) needs to change an inherited field’s behavior (mandatory, default, read-only, ref qualifier) WITHOUT altering the parent (Task) or sibling tables.'
+    },
+    {
+      id: 'fc-09',
+      tag: 'EXPOUNDED · CONFIG',
+      q: 'What is the difference between Personalize, Configure, and Customize?',
+      a: 'Personalize = affects only you (gear icon, NOT in Update Set). Configure = affects all users using platform tools (captured in Update Set). Customize = altering out-of-the-box scripts/code (upgrade skip risk).'
+    },
+    {
+      id: 'fc-10',
+      tag: 'EXPOUNDED · VTB',
+      q: 'What are the three Visual Task Board (VTB) types?',
+      a: 'Freeform (manual lanes not tied to table fields), Data-Driven (lanes stay synced directly to a table field like State), and Flexible (guided/mixed).'
+    },
+    {
+      id: 'fc-11',
+      tag: 'EXPOUNDED · CMDB',
+      q: 'What are the two core CMDB base tables, and what does CSDM stand for?',
+      a: 'Base tables: cmdb_ci (Configuration Items) and cmdb_rel_ci (CI relationships). CSDM = Common Service Data Model, the standard data model blueprint for organizing service data.'
+    },
+    {
+      id: 'fc-12',
+      tag: 'EXPOUNDED · NAVIGATION',
+      q: 'What do .list, .LIST, .form, and .config do in the Filter Navigator?',
+      a: '.list opens the table list in the current tab; .LIST opens it in a NEW tab; .form opens a new record form; .config opens all Business Rules, Client Scripts, UI Policies, Dictionary Entries, and ACLs for that table in one view.'
+    },
+    {
+      id: 'fc-13',
+      tag: 'EXPOUNDED · SECURITY',
+      q: 'What elevated role is required to create or edit ACLs, and what is the Group best practice?',
+      a: 'Elevate to security_admin (User Menu > Elevate Role) to edit ACLs. Best practice: Assign Roles to Groups, and add Users to Groups—never assign roles directly to individual users.'
+    },
+    {
+      id: 'fc-14',
+      tag: 'EXPOUNDED · KNOWLEDGE & CATALOG',
+      q: 'How do User Criteria labels differ between Knowledge Management and Service Catalog?',
+      a: 'Knowledge Management uses Can Read / Can Contribute on Knowledge Bases. Service Catalog uses Available For / Not Available For on Catalog Items.'
+    },
+    {
+      id: 'fc-15',
+      tag: 'EXPOUNDED · TRAPS',
+      q: 'Why must you NEVER put current.update() inside a Before or After Business Rule?',
+      a: 'In a Before BR, ServiceNow already commits current automatically; in either Before or After, calling current.update() re-triggers the save pipeline and can cause infinite recursive loops.'
+    },
+    {
+      id: 'fc-16',
+      tag: 'EXPOUNDED · AUTOMATION',
+      q: 'What are the core building blocks of Workflow Studio / Flow Designer, and how are variables passed?',
+      a: 'Core building blocks: Trigger + Actions (plus reusable Subflows and Integration Hub Spokes). Dynamic values are passed between steps via Data Pills.'
+    },
+    {
+      id: 'fc-17',
+      tag: 'EXPOUNDED · DEBUGGING',
+      q: 'How do you quickly decide whether to debug client-side vs. server-side?',
+      a: 'If a field value or state is wrong BEFORE saving, debug client-side (UI Policy, Client Script, Field Watcher). If it fails AFTER saving or during an import/API call, debug server-side (Business Rule, Data Policy, ACL).'
+    },
+    {
+      id: 'fc-18',
+      tag: 'EXPOUNDED · DATA MODEL',
+      q: 'What is a sys_id, and why isn’t the Number field the primary key?',
+      a: 'sys_id is a 32-character globally unique ID (GUID) assigned to every record that never repeats anywhere on the platform. Number (e.g., INC0010001) is just a human-readable display field.'
+    }
+  ],
+
+  /* ========================================================================
+     06B // INTERACTIVE CSA SCENARIO PRACTICE QUIZ (18 EXAM-STYLE QUESTIONS)
+     ======================================================================== */
   practice: [
-    { q: 'Which statement best describes a ServiceNow module?', options: ['A database row', 'A navigable entry within an application', 'A field on a form', 'A unique instance URL'], answer: 1, why: 'An application groups capabilities; modules provide navigable entry points.' },
-    { q: 'Which table is the common parent for Incident, Problem, and Change Request?', options: ['User', 'Task', 'CMDB', 'Knowledge'], answer: 1, why: 'These task records extend the Task table and inherit common task fields.' },
-    { q: 'Which feature is primarily used to control whether a user can read or write a table or field?', options: ['UI Policy', 'ACL', 'Form Layout', 'Template'], answer: 1, why: 'ACLs are the platform authorization mechanism. Hiding a field is not security.' },
-    { q: 'What is the purpose of a Transform Map?', options: ['Create a dashboard', 'Map import-set fields to target-table fields', 'Assign a role to a group', 'Create a notification'], answer: 1, why: 'Transform Maps define how staged import data becomes target records.' },
-    { q: 'What does coalesce do in an import?', options: ['Formats a date', 'Matches source rows to existing target records', 'Creates a catalog variable', 'Schedules a report'], answer: 1, why: 'Coalesce fields identify a matching target record so the transform can update rather than insert a duplicate.' },
-    { q: 'Which record represents the requested catalog item?', options: ['REQ', 'RITM', 'SCTASK', 'INC'], answer: 1, why: 'REQ is the overall request, RITM is the requested item, and SCTASK is fulfillment work.' },
-    { q: 'Which is the best fit for browser-side behavior when a field changes on a form?', options: ['Client Script onChange', 'Import Set', 'Update Set', 'ACL only'], answer: 0, why: 'An onChange Client Script responds to a field change in the browser. Use server-side controls for data integrity/security.' },
-    { q: 'Which tool is designed for declarative automation using triggers and actions?', options: ['Schema Map', 'Flow Designer', 'Dictionary', 'List Layout'], answer: 1, why: 'Flow Designer builds automation using triggers, conditions, actions, approvals, and reusable logic.' },
-    { q: 'What is the main purpose of Problem Management?', options: ['Restore service as fast as possible', 'Investigate causes and reduce recurrence', 'Approve all catalog requests', 'Manage user passwords'], answer: 1, why: 'Incident Management restores service; Problem Management investigates underlying causes.' },
-    { q: 'Which statement about Update Sets is most accurate?', options: ['They migrate every record in the database', 'They are intended for supported configuration changes between instances', 'They replace Import Sets', 'They are a user personalization feature'], answer: 1, why: 'Update Sets move supported configuration, not arbitrary business data.' },
-    { q: 'What is the CMDB primarily used to store?', options: ['Only incidents', 'Configuration Items and their relationships', 'Only user passwords', 'Only catalog requests'], answer: 1, why: 'The CMDB tracks CIs and relationships that support technology/service operations.' },
-    { q: 'Which domain has the largest weighting in the January 2026 CSA blueprint?', options: ['Platform Overview and Navigation', 'Instance Configuration', 'Database Management and Platform Security', 'Data Migration and Integration'], answer: 2, why: 'Database Management and Platform Security is weighted at 30%.' }
+    {
+      domain: 'Domain 6 · Tool Selection',
+      q: 'An administrator must require the “Resolution code” field whenever an Incident is closed—whether closed in the web form, mobile app, Import Set, or inbound REST API. Which feature meets this constraint?',
+      options: ['UI Policy', 'Client Script (onSubmit)', 'Data Policy', 'Form Layout'],
+      answer: 2,
+      why: 'Data Policies enforce Mandatory and Read-only rules on the server everywhere data enters (forms, mobile, Import Sets, APIs). UI Policies and Client Scripts only run in the browser form.'
+    },
+    {
+      domain: 'Domain 5 · Dictionary',
+      q: 'You need to make the inherited “Assignment group” field mandatory on Incident records ONLY, without making it mandatory on Problem or Change Request records. What should you configure?',
+      options: [
+        'Edit the Dictionary Entry on the Task table',
+        'Create a Dictionary Override on the Incident table',
+        'Personalize the Incident form layout',
+        'Create an Import Set Transform Map'
+      ],
+      answer: 1,
+      why: 'A Dictionary Override lets a child table (Incident) override an inherited parent (Task) field’s behavior without altering Task or sibling tables.'
+    },
+    {
+      domain: 'Domain 6 · Execution Order',
+      q: 'Which Business Rule timing executes BEFORE the form finishes loading in the browser and is used to pass server values to Client Scripts via g_scratchpad?',
+      options: ['Before', 'After', 'Async', 'Display'],
+      answer: 3,
+      why: 'Display Business Rules run right before the form renders and populate g_scratchpad so Client Scripts have server data without extra server roundtrips.'
+    },
+    {
+      domain: 'Domain 5 · ACL Security',
+      q: 'A user passes the Field-level Read ACL for `incident.short_description`, but fails the Table-level Read ACL for `incident`. What happens when they open the Incident record?',
+      options: [
+        'They can read short_description only because the field rule is more specific',
+        'Access is denied because a user must pass BOTH Table-level AND Field-level ACL checks',
+        'Access is granted if they have a UI Policy making the field visible',
+        'Access is granted automatically for read-only fields'
+      ],
+      answer: 1,
+      why: 'ACLs follow a strict two-axis evaluation: you must pass Table-level AND Field-level checks, and inside a matching ACL you must pass Roles → Condition → Script.'
+    },
+    {
+      domain: 'Domain 5 · Import Sets',
+      q: 'An admin imports a CSV of 100 assets using an Import Set and Transform Map, then fixes a typo in the CSV and runs the exact same import again. Now there are 200 asset records instead of 100. What was missed?',
+      options: [
+        'An Update Set was not marked Complete',
+        'No Coalesce field was set on the Transform Map',
+        'The Data Policy was inactive',
+        'The Import Set table was not extended from Task'
+      ],
+      answer: 1,
+      why: 'Without a Coalesce field, ServiceNow has no unique match key and always inserts every row as a brand-new record—creating duplicates on every re-run.'
+    },
+    {
+      domain: 'Domain 2 · Config vs. Personalize',
+      q: 'A service desk agent clicks the gear icon on the Incident list to add the “Updated by” column to their view. Who sees this change, and is it captured in the active Update Set?',
+      options: [
+        'All ITIL users see it; captured in the active Update Set',
+        'Only that agent sees it; NOT captured in an Update Set',
+        'All users in the agent’s group see it; captured in the Default Update Set',
+        'Only admins see it; captured in an Import Set'
+      ],
+      answer: 1,
+      why: 'Using the list gear icon is Personalization—it affects only that individual user and is never recorded in an Update Set. Configure > List Layout affects all users and IS captured.'
+    },
+    {
+      domain: 'Domain 4 · Service Catalog',
+      q: 'HR wants a single self-service request for New Hire Onboarding that bundles a laptop, building badge, email account, and VPN access into one submission. Which catalog tool fits best?',
+      options: ['Record Producer', 'Order Guide', 'Single Catalog Item', 'Visual Task Board'],
+      answer: 1,
+      why: 'An Order Guide bundles multiple catalog items into one cohesive request (1 REQ with multiple RITMs). A Record Producer creates a direct task record (like Incident), and a Catalog Item requests one item.'
+    },
+    {
+      domain: 'Domain 4 · Service Catalog',
+      q: 'An employee uses the Service Portal to submit a simplified “Report a Broken Printer” form that directly creates an Incident record (`INC0010512`). What catalog feature was used?',
+      options: ['Catalog Item', 'Order Guide', 'Record Producer', 'Variable Set'],
+      answer: 2,
+      why: 'A Record Producer presents a catalog-style self-service form that creates a record directly on a target table (such as `incident`) instead of generating a REQ/RITM/SCTASK chain.'
+    },
+    {
+      domain: 'Domain 3 · Notifications',
+      q: 'Which three tabs define an Email Notification record in `All > System Notification > Email > Notifications`?',
+      options: [
+        'Trigger, Conditions, Actions',
+        'When to send, Who will receive, What it will contain',
+        'Roles, Condition, Script',
+        'Source, Staging, Target'
+      ],
+      answer: 1,
+      why: 'Every Email Notification is structured around three required tabs: When to send (trigger), Who will receive (audience), and What it will contain (subject/message).'
+    },
+    {
+      domain: 'Domain 6 · Update Sets',
+      q: 'Which sequence accurately represents the five-stage lifecycle of an Update Set moving from Dev to Production?',
+      options: [
+        'Draft → Tested → Exported → Imported → Live',
+        'In Progress → Complete → Retrieved → Previewed → Committed',
+        'New → Active → Staged → Transformed → Closed',
+        'Open → Ready → Previewed → Retrieved → Committed'
+      ],
+      answer: 1,
+      why: 'Update Sets move strictly through: In Progress → Complete → Retrieved → Previewed → Committed. Always Preview and resolve collisions before Commit.'
+    },
+    {
+      domain: 'Domain 6 · Traps',
+      q: 'While developing a custom feature in an active Local Update Set, an admin creates 2 UI Policies, 1 Business Rule, 3 test Users, and 5 test Incidents. Which artifacts are captured in the Update Set?',
+      options: [
+        'All 11 records (UI Policies, Business Rule, Users, and Incidents)',
+        'Only the 2 UI Policies and 1 Business Rule',
+        'Only the 3 Users and 5 Incidents',
+        'Only the Business Rule because UI Policies are client-side'
+      ],
+      answer: 1,
+      why: 'Update Sets capture configuration changes (UI Policies, Business Rules, forms, ACLs) and NEVER capture transactional data (Users, Groups, Incidents, Knowledge articles).'
+    },
+    {
+      domain: 'Domain 6 · Scripting Trap',
+      q: 'A developer writes `current.priority = 1; current.update();` inside a Before Update Business Rule on Incident. Why is this flagged during code review?',
+      options: [
+        'Before Business Rules cannot read or write fields on `current`',
+        'Calling `current.update()` in a Before BR is unnecessary and can cause infinite recursive loops',
+        'Priority can only be changed by an ACL script',
+        'Before Business Rules only run in the browser'
+      ],
+      answer: 1,
+      why: 'ServiceNow automatically commits `current` right after a Before Business Rule finishes. Putting `current.update()` inside a Before or After BR triggers redundant saves and recursive loops.'
+    },
+    {
+      domain: 'Domain 1 · Navigation Shortcuts',
+      q: 'You want to inspect every Business Rule, Client Script, UI Policy, Dictionary Entry, and ACL associated with the Incident table in one unified view. What should you type into the Filter Navigator?',
+      options: ['incident.list', 'incident.LIST', 'incident.config', 'incident.form'],
+      answer: 2,
+      why: '`<table>.config` opens the full table configuration view showing all scripts, policies, dictionary entries, and ACLs attached to that table.'
+    },
+    {
+      domain: 'Domain 3 · Visual Task Boards',
+      q: 'A team wants a Visual Task Board whose lanes automatically mirror the Incident `State` field so dragging a card from “In Progress” to “Resolved” updates the actual Incident record. Which VTB type should they use?',
+      options: ['Freeform', 'Data-Driven', 'Static', 'Catalog'],
+      answer: 1,
+      why: 'Data-Driven Visual Task Boards stay synchronized directly to a chosen table field (like State or Priority). Freeform uses manual lanes unconnected to table field updates.'
+    },
+    {
+      domain: 'Domain 5 · Roles & Groups',
+      q: 'What is ServiceNow’s best practice for granting the `itil` role to 15 new support analysts so permissions stay easy to revoke when someone leaves the team?',
+      options: [
+        'Assign the `itil` role directly to each of the 15 user records',
+        'Assign the `itil` role to a Group and add the 15 Users to that Group',
+        'Create 15 separate ACL scripts checking each user’s email address',
+        'Use a UI Policy to enable ITIL modules on login'
+      ],
+      answer: 1,
+      why: 'Role inheritance flows down through Groups: assign Roles to Groups and add Users to Groups. Removing a user from the group automatically removes those inherited roles.'
+    },
+    {
+      domain: 'Domain 5 · CMDB & CSDM',
+      q: 'Which two base tables store Configuration Items and the relationships connecting them in the ServiceNow CMDB?',
+      options: [
+        '`task` and `task_rel`',
+        '`cmdb_ci` and `cmdb_rel_ci`',
+        '`sys_asset` and `sys_ci_link`',
+        '`alm_hardware` and `sc_task`'
+      ],
+      answer: 1,
+      why: '`cmdb_ci` is the base table for Configuration Items and `cmdb_rel_ci` stores CI-to-CI relationships, structured following the Common Service Data Model (CSDM).'
+    },
+    {
+      domain: 'Domain 4 · Knowledge Management',
+      q: 'How do administrators restrict which users can view articles vs. author new articles inside a specific Knowledge Base?',
+      options: [
+        'Using Data Lookup Definitions',
+        'Using User Criteria (Can Read / Can Contribute)',
+        'Using Before Query Client Scripts',
+        'Using Update Set Batching'
+      ],
+      answer: 1,
+      why: 'Knowledge Bases control access through User Criteria using Can Read and Can Contribute (whereas Service Catalog items use Available For / Not Available For).'
+    },
+    {
+      domain: 'Domain 6 · Debugging Split',
+      q: 'When an agent selects Category = “Hardware” on an Incident form, the Priority field unexpectedly clears BEFORE they click Save. Where should you look first?',
+      options: [
+        'Async Business Rules and Scheduled Jobs',
+        'Client-side logic: UI Policies, Client Scripts, and Field Watcher',
+        'Import Set Transform Maps',
+        'Outbound REST Messages'
+      ],
+      answer: 1,
+      why: 'Anything happening immediately on screen BEFORE saving is client-side (UI Policy, Client Script, Field Watcher). Failures happening AFTER saving are server-side (Business Rule, Data Policy, ACL).'
+    }
+  ],
+
+  /* ========================================================================
+     QUICK SIDEBAR GLOSSARY & OFFICIAL LINKS
+     ======================================================================== */
+  glossary: [
+    ['sys_id', '32-character globally unique ID (GUID) assigned to every record on the platform.'],
+    ['g_scratchpad', 'Object populated by a Display Business Rule to pass server data to Client Scripts before form load.'],
+    ['g_form / g_user', 'Core client-side JavaScript APIs used inside Client Scripts to manipulate form fields and check user roles.'],
+    ['current / previous', 'Server-side GlideRecord objects available in Business Rules representing new vs. prior record values.'],
+    ['UI Policy', 'No-code client-side rule setting Mandatory, Read-only, Visible, or clearing a value on a form.'],
+    ['Data Policy', 'Server-enforced Mandatory & Read-only rule applied across forms, Import Sets, mobile, and APIs.'],
+    ['Dictionary Override', 'Changes inherited parent-field behavior on a specific child table (e.g., Incident) without altering Task.'],
+    ['ACL', 'Server-side CRUD rule evaluated Table → Field, requiring Roles → Condition → Script (answer = true).'],
+    ['security_admin', 'Elevated role required before an admin can create, modify, or delete Access Control (ACL) rules.'],
+    ['Import Set', 'Temporary staging table holding raw external rows before a Transform Map moves them to a target table.'],
+    ['Coalesce', 'Transform Map unique match key: Match = UPDATE, No Match = INSERT, No Coalesce = duplicates.'],
+    ['Update Set', 'Container moving configuration changes (Dev → Test → Prod); never captures transactional data.'],
+    ['REQ / RITM / SCTASK', 'Service Catalog fulfillment chain: Request → Requested Item → Catalog Task (1 → many → many).'],
+    ['Record Producer', 'Catalog-style simplified form that creates a task/record directly (e.g., Incident) without REQ/RITM.'],
+    ['Order Guide', 'Bundles multiple related Catalog Items into one unified request (e.g., New Hire Onboarding).'],
+    ['User Criteria', 'Defines audience eligibility: Can Read / Can Contribute (Knowledge) or Available For / Not Available For (Catalog).'],
+    ['Data Pills', 'Visual variable tokens in Workflow Studio / Flow Designer that pass outputs from triggers/actions to later steps.'],
+    ['CMDB / CSDM', 'CMDB stores CIs (`cmdb_ci`) & relationships (`cmdb_rel_ci`); CSDM is the standard service data model blueprint.'],
+    ['IRE', 'Identification and Reconciliation Engine — prevents duplicate CIs and arbitrates multi-source CMDB updates.'],
+    ['MID Server', 'Java agent running inside a private network for secure communication with on-prem systems behind a firewall.'],
+    ['Dot-walking', 'Traversing a reference field to pull attributes from the referenced record (e.g., `caller_id.department`).'],
+    ['PDI', 'Personal Developer Instance — free non-production ServiceNow sandbox for hands-on CSA exam practice.']
   ],
   official: [
     ['CSA Mainline Exam Blueprint (January 2026)', 'https://learning.servicenow.com/kb?id=kb_article_view&sysparm_article=KB0011554'],
     ['CSA Learning Path — ServiceNow University', 'https://learning.servicenow.com/lxp/en/now-platform/certified-system-administrator-csa-learning-path?id=learning_path_prev&path_id=cc4919c6dbdeb700760a710439961966&spa=1'],
-    ['ServiceNow Developer Program', 'https://developer.servicenow.com/'],
+    ['ServiceNow Developer Program (Free PDI)', 'https://developer.servicenow.com/'],
     ['ServiceNow Product Documentation', 'https://www.servicenow.com/docs/']
   ]
 };
