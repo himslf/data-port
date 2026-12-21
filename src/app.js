@@ -252,6 +252,7 @@ function renderActiveTrackView() {
   dom.trackRoadmapView.hidden = false;
 
   if (track.id === 'servicenow') {
+    dom.roadmapPanel.classList.add('is-curriculum');
     renderServiceNowStudio({
       container: dom.roadmapPanel,
       curriculum: SERVICENOW_CURRICULUM,
@@ -266,9 +267,12 @@ function renderActiveTrackView() {
 
   const curriculum = track.id === 'excel' ? EXCEL_CURRICULUM : null;
   if (curriculum) {
+    dom.roadmapPanel.classList.add('is-curriculum');
     renderCurriculum(track, curriculum);
     return;
   }
+
+  dom.roadmapPanel.classList.remove('is-curriculum');
 
   const deliverables = (track.plannedDeliverables || [])
     .map((item) => `<li><span class="roadmap-bullet"></span><span>${escapeHtml(item)}</span></li>`)

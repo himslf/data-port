@@ -1579,6 +1579,15 @@ button {
   gap: 16px;
 }
 
+.roadmap-panel.is-curriculum,
+.roadmap-panel:has(.curriculum-shell) {
+  max-width: 100%;
+  margin: 14px 0 32px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
 .roadmap-kicker {
   font-family: var(--font-mono);
   font-size: 11px;
@@ -1732,8 +1741,8 @@ button {
 }
 
 .curriculum-hero {
-  max-width: 980px;
-  margin-bottom: 28px;
+  max-width: 100%;
+  margin-bottom: 24px;
 }
 
 .curriculum-stats {
@@ -1781,9 +1790,9 @@ button {
 
 .curriculum-layout {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(260px, 340px);
+  grid-template-columns: minmax(0, 1fr) minmax(270px, 320px);
   align-items: start;
-  gap: 22px;
+  gap: 24px;
 }
 
 .curriculum-main,
@@ -1795,7 +1804,8 @@ button {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
-  gap: 12px;
+  flex-wrap: wrap;
+  gap: 6px 14px;
   margin: 25px 0 11px;
   color: var(--accent);
   font-family: var(--font-mono);
@@ -1807,10 +1817,9 @@ button {
 .curriculum-section-head small {
   color: var(--muted);
   font-family: var(--font-sans);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 400;
   letter-spacing: 0;
-  text-align: right;
 }
 
 .curriculum-lesson {
@@ -2571,15 +2580,17 @@ button {
 
 .sn-chip {
   display: inline-block;
-  padding: 3px 8px;
+  padding: 4px 10px;
   border: 1px solid var(--accent-border);
-  border-radius: 99px;
+  border-radius: 6px;
   background: var(--accent-soft);
   color: var(--accent);
   font-family: var(--font-mono);
-  font-size: 9.5px;
+  font-size: 10px;
   font-weight: 700;
-  letter-spacing: .09em;
+  letter-spacing: .08em;
+  line-height: 1.3;
+  white-space: nowrap;
 }
 
 .sn-chip.is-second {
@@ -2703,8 +2714,8 @@ button {
 .sn-boundary-col > p {
   margin: 0;
   color: var(--ink);
-  font-size: 12.5px;
-  line-height: 1.55;
+  font-size: 13.5px;
+  line-height: 1.62;
 }
 
 .sn-pdi-path {
@@ -2805,8 +2816,8 @@ button {
 .sn-seq-step p {
   margin: 0;
   color: var(--ink-soft);
-  font-size: 12.5px;
-  line-height: 1.55;
+  font-size: 13.5px;
+  line-height: 1.62;
 }
 
 .sn-acl-axes {
@@ -3003,7 +3014,7 @@ button {
 }
 
 .sn-debug-side {
-  padding: 14px 16px;
+  padding: 18px 20px;
   border: 1px solid var(--accent-border);
   border-radius: var(--radius-md);
   background: var(--accent-soft);
@@ -3015,46 +3026,47 @@ button {
 }
 
 .sn-debug-side h4 {
-  margin: 8px 0 6px;
+  margin: 10px 0 7px;
   color: var(--ink);
-  font-size: 14px;
+  font-size: 15px;
+  line-height: 1.35;
 }
 
 .sn-debug-side p {
   margin: 0;
   color: var(--ink-soft);
-  font-size: 12.5px;
-  line-height: 1.55;
+  font-size: 13.5px;
+  line-height: 1.6;
 }
 
 .sn-trap-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
+  gap: 14px;
 }
 
 .sn-trap-card {
-  padding: 15px;
+  padding: 18px;
   border: 1px solid var(--line);
   border-radius: var(--radius-md);
   background: var(--surface-solid);
   display: flex;
   flex-direction: column;
-  gap: 9px;
+  gap: 10px;
 }
 
 .sn-trap-top h3 {
-  margin: 7px 0 0;
+  margin: 9px 0 0;
   color: var(--ink);
-  font-size: 14px;
-  line-height: 1.35;
+  font-size: 15px;
+  line-height: 1.4;
 }
 
 .sn-trap-why {
   margin: 0;
   color: var(--ink-soft);
-  font-size: 12.5px;
-  line-height: 1.55;
+  font-size: 13.5px;
+  line-height: 1.6;
 }
 
 .sn-trap-fix {
@@ -3153,15 +3165,15 @@ button {
 
 .sn-fc-q {
   color: var(--ink);
-  font-size: 13.5px;
+  font-size: 14.5px;
   font-weight: 600;
-  line-height: 1.45;
+  line-height: 1.5;
 }
 
 .sn-fc-hint {
   color: var(--accent);
   font-family: var(--font-mono);
-  font-size: 10.5px;
+  font-size: 11px;
 }
 
 .sn-fc-answer {
@@ -3172,8 +3184,8 @@ button {
 .sn-fc-answer p {
   margin: 0 0 10px;
   color: var(--ink-soft);
-  font-size: 12.5px;
-  line-height: 1.55;
+  font-size: 13.5px;
+  line-height: 1.62;
 }
 
 .sn-fc-actions {
@@ -3257,14 +3269,14 @@ button {
 .sn-quiz-q {
   margin: 0 0 12px;
   color: var(--ink);
-  font-size: 13.5px;
+  font-size: 14.5px;
   font-weight: 600;
-  line-height: 1.5;
+  line-height: 1.55;
 }
 
 .sn-quiz-options {
   display: grid;
-  gap: 7px;
+  gap: 8px;
 }
 
 .sn-opt-btn {
@@ -3272,13 +3284,13 @@ button {
   display: flex;
   align-items: flex-start;
   gap: 10px;
-  padding: 10px 12px;
+  padding: 11px 13px;
   border: 1px solid var(--line);
   border-radius: var(--radius-sm);
   background: var(--bg-subtle);
   color: var(--ink-soft);
-  font-size: 12.5px;
-  line-height: 1.45;
+  font-size: 13.5px;
+  line-height: 1.5;
   text-align: left;
   cursor: pointer;
   transition: border-color .15s ease, background .15s ease;
@@ -3328,14 +3340,31 @@ button {
   margin-top: 11px;
 }
 
-@media (max-width: 1080px) {
+@media (max-width: 1160px) {
+  .sn-studio .curriculum-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .sn-studio .curriculum-side {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    gap: 16px;
+  }
+
+  .sn-studio .curriculum-side .curriculum-back {
+    grid-column: 1 / -1;
+    margin-top: 0;
+  }
+
   .sn-tab-bar {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 
-@media (max-width: 760px) {
+@media (max-width: 720px) {
   .sn-studio .sn-stats-4,
+  .sn-studio .curriculum-side,
   .sn-protocol-qs,
   .sn-boundary-cols,
   .sn-shortcut-grid,
@@ -3356,5 +3385,9 @@ button {
 
   .sn-constraint {
     text-align: left;
+  }
+
+  .sn-chip {
+    white-space: normal;
   }
 }
