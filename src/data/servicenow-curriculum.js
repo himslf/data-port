@@ -572,7 +572,7 @@ export const SERVICENOW_CURRICULUM = {
         'Integrations Overview: Inbound/outbound **REST & SOAP** web services, **Integration Hub Spokes** (reusable Flow Designer actions for Slack, Jira, AD, etc.), and the **MID Server** (Java app running inside your private network to securely connect on-prem systems/Discovery behind a firewall without opening inbound firewall ports).'
       ],
       pdiDrill: 'In your PDI: create a new Local Update Set, make a small Form Layout tweak on Incident, inspect the `Customer Updates` related list to see it captured, then create a new test Incident record and verify the Incident record is NOT captured in the Update Set.',
-      tip: 'Quick debug compass: wrong value *before* clicking Save = inspect Client-side (UI Policy / Client Script / Field Watcher). Fails *after* clicking Save = inspect Server-side (Business Rule / Data Policy / ACL).'
+      tip: 'Quick debug compass: wrong value **before** clicking Save = inspect Client-side (UI Policy / Client Script / Field Watcher). Fails **after** clicking Save = inspect Server-side (Business Rule / Data Policy / ACL).'
     }
   ],
 
@@ -584,7 +584,7 @@ export const SERVICENOW_CURRICULUM = {
       code: 'TRAP 01',
       rule: 'Never put `current.update()` in a Before or After Business Rule',
       why: 'In a Before Business Rule, ServiceNow is already about to save `current` automatically—calling `current.update()` is redundant and triggers recursive loops. In an After Business Rule, calling `current.update()` saves the same record again and can launch an infinite loop.',
-      fix: 'In a Before BR, simply assign `current.field = value;` and let the platform commit it. In an After BR, only call `.update()` on *related* GlideRecords from other tables.'
+      fix: 'In a Before BR, simply assign `current.field = value;` and let the platform commit it. In an After BR, only call `.update()` on **related** GlideRecords from other tables.'
     },
     {
       code: 'TRAP 02',

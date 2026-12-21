@@ -186,9 +186,9 @@ button {
 
 .container {
   width: 100%;
-  max-width: 1320px;
+  max-width: none;
   margin: 0 auto;
-  padding-inline: clamp(16px, 3vw, 36px);
+  padding-inline: clamp(16px, 2.5vw, 40px);
 }
 
 /* ==========================================================================
@@ -1568,6 +1568,7 @@ button {
    ========================================================================== */
 
 .roadmap-panel {
+  width: 100%;
   max-width: 760px;
   margin: 32px auto;
   border: 1px solid var(--line);
@@ -1581,8 +1582,9 @@ button {
 
 .roadmap-panel.is-curriculum,
 .roadmap-panel:has(.curriculum-shell) {
-  max-width: 100%;
-  margin: 14px 0 32px;
+  width: 100%;
+  max-width: none;
+  margin: 10px 0 32px;
   padding: 0;
   border: 0;
   background: transparent;
@@ -1790,9 +1792,9 @@ button {
 
 .curriculum-layout {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(270px, 320px);
+  grid-template-columns: minmax(0, 1fr) clamp(290px, 23vw, 390px);
   align-items: start;
-  gap: 24px;
+  gap: clamp(18px, 2vw, 28px);
 }
 
 .curriculum-main,
@@ -2467,7 +2469,7 @@ button {
 
 .sn-protocol-qs {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
   gap: 10px;
   margin-bottom: 10px;
 }
@@ -2493,9 +2495,9 @@ button {
 /* 6-Tab Study Switcher */
 .sn-tab-bar {
   display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: 8px;
-  margin: 0 0 22px;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 10px;
+  margin: 0 0 24px;
 }
 
 .sn-tab {
@@ -2684,8 +2686,8 @@ button {
 
 .sn-boundary-cols {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  gap: 14px;
   margin-top: 12px;
 }
 
@@ -2896,8 +2898,8 @@ button {
 
 .sn-shortcut-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: 12px;
 }
 
 .sn-shortcut-item {
@@ -3008,9 +3010,9 @@ button {
 /* 05 · Traps & Golden Rules */
 .sn-debug-compass {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
-  margin-bottom: 16px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 310px), 1fr));
+  gap: 14px;
+  margin-bottom: 18px;
 }
 
 .sn-debug-side {
@@ -3041,7 +3043,7 @@ button {
 
 .sn-trap-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
   gap: 14px;
 }
 
@@ -3109,8 +3111,8 @@ button {
 
 .sn-fc-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+  gap: 14px;
 }
 
 .sn-flashcard {
@@ -3340,41 +3342,29 @@ button {
   margin-top: 11px;
 }
 
-@media (max-width: 1160px) {
+@media (max-width: 1120px) {
+  .curriculum-layout,
   .sn-studio .curriculum-layout {
     grid-template-columns: 1fr;
   }
 
+  .curriculum-side,
   .sn-studio .curriculum-side {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
     align-items: start;
     gap: 16px;
   }
 
+  .curriculum-side .curriculum-back,
   .sn-studio .curriculum-side .curriculum-back {
     grid-column: 1 / -1;
     margin-top: 0;
   }
-
-  .sn-tab-bar {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
 }
 
 @media (max-width: 720px) {
-  .sn-studio .sn-stats-4,
-  .sn-studio .curriculum-side,
-  .sn-protocol-qs,
-  .sn-boundary-cols,
-  .sn-shortcut-grid,
-  .sn-debug-compass,
-  .sn-trap-grid,
-  .sn-fc-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .sn-tab-bar {
+  .sn-studio .sn-stats-4 {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 

@@ -1,10 +1,10 @@
 /**
  * data.himslf.com — Main Application Controller
  */
-import { PORTFOLIO_TRACKS } from './data/modules.js';
+import { PORTFOLIO_TRACKS } from './data/modules.js?v=20261220-3';
 import { EXCEL_CURRICULUM } from './data/excel-curriculum.js';
-import { SERVICENOW_CURRICULUM } from './data/servicenow-curriculum.js';
-import { renderServiceNowStudio } from './components/servicenow-studio.js';
+import { SERVICENOW_CURRICULUM } from './data/servicenow-curriculum.js?v=20261220-3';
+import { renderServiceNowStudio } from './components/servicenow-studio.js?v=20261220-3';
 import { SQL_STAGES, LUXOPTICS_QUERIES } from './data/luxoptics-queries.js';
 import { SqliteRunner, exportRowsToCsv } from './engine/sqlite-runner.js';
 import { highlightSql } from './components/sql-highlight.js';
