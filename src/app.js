@@ -1,10 +1,10 @@
 /**
  * data.himslf.com — Main Application Controller
  */
-import { PORTFOLIO_TRACKS } from './data/modules.js?v=20261220-3';
-import { EXCEL_CURRICULUM } from './data/excel-curriculum.js';
-import { SERVICENOW_CURRICULUM } from './data/servicenow-curriculum.js?v=20261220-3';
-import { renderServiceNowStudio } from './components/servicenow-studio.js?v=20261220-3';
+import { PORTFOLIO_TRACKS } from './data/modules.js?v=20261220-4';
+import { EXCEL_CURRICULUM } from './data/excel-curriculum.js?v=20261220-4';
+import { SERVICENOW_CURRICULUM } from './data/servicenow-curriculum.js?v=20261220-4';
+import { renderServiceNowStudio } from './components/servicenow-studio.js?v=20261220-4';
 import { SQL_STAGES, LUXOPTICS_QUERIES } from './data/luxoptics-queries.js';
 import { SqliteRunner, exportRowsToCsv } from './engine/sqlite-runner.js';
 import { highlightSql } from './components/sql-highlight.js';
@@ -31,7 +31,7 @@ const runner = new SqliteRunner();
 let schemaGraph = null;
 
 const state = {
-  activeTrack: 'sql',
+  activeTrack: 'servicenow',
   activeStage: 'foundations',
   activeQueryId: LUXOPTICS_QUERIES[0].id,
   paramValues: {},
@@ -82,20 +82,32 @@ const dom = {
    THEME SWITCHER & SUBTLE BRAND SCRAMBLE
    ========================================================================== */
 
+const THEME_META_COLORS = {
+  acid: '#060609',
+  ultraviolet: '#050711',
+  paper: '#f6f6f2',
+  ember: '#160c08',
+  forest: '#071913'
+};
+
 function initThemeSwitcher() {
   const buttons = document.querySelectorAll('[data-theme-choice]');
+  const validThemes = Object.keys(THEME_META_COLORS);
   const saved = localStorage.getItem(THEME_STORAGE_KEY);
-  const initial = ['acid', 'ultraviolet', 'paper'].includes(saved) ? saved : 'acid';
+  const initial = validThemes.includes(saved) ? saved : 'acid';
 
   const applyTheme = (theme) => {
-    document.documentElement.setAttribute('data-theme', theme);
-    localStorage.setItem(THEME_STORAGE_KEY, theme);
+    const resolved = validThemes.includes(theme) ? theme : 'acid';
+    document.documentElement.setAttribute('data-theme', resolved);
+    localStorage.setItem(THEME_STORAGE_KEY, resolved);
     const metaTheme = document.querySelector('meta[name="theme-color"]');
     if (metaTheme) {
-      metaTheme.setAttribute('content', theme === 'paper' ? '#f6f6f2' : theme === 'ultraviolet' ? '#050711' : '#060609');
+      metaTheme.setAttribute('content', THEME_META_COLORS[resolved]);
     }
     buttons.forEach((btn) => {
-      btn.classList.toggle('is-active', btn.dataset.themeChoice === theme);
+      const isCurrent = btn.dataset.themeChoice === resolved;
+      btn.classList.toggle('is-active', isCurrent);
+      btn.setAttribute('aria-pressed', String(isCurrent));
     });
   };
 
@@ -228,13 +240,13 @@ function renderCurriculum(track, curriculum) {
         <aside class="curriculum-side">
           <section class="curriculum-reference"><div class="curriculum-section-head"><span>QUICK GLOSSARY</span></div><div class="curriculum-table-wrap"><table class="curriculum-table glossary-table"><tbody>${glossary}</tbody></table></div></section>
           ${official ? `<section class="curriculum-reference official-links"><div class="curriculum-section-head"><span>OFFICIAL RESOURCES</span></div>${official}</section>` : ''}
-          <button type="button" class="btn-primary curriculum-back" id="btn-back-sql">← Return to SQL Workbench</button>
+          <button type="button" class="btn-primary curriculum-back" id="btn-back-primary">← Return to 01 · ServiceNow Studio</button>
         </aside>
       </div>
     </div>`;
 
-  dom.roadmapPanel.querySelector('#btn-back-sql')?.addEventListener('click', () => {
-    state.activeTrack = 'sql';
+  dom.roadmapPanel.querySelector('#btn-back-primary')?.addEventListener('click', () => {
+    state.activeTrack = 'servicenow';
     renderTrackNav();
     renderActiveTrackView();
   });
@@ -283,11 +295,11 @@ function renderActiveTrackView() {
     <h2 class="roadmap-title">${escapeHtml(track.label)}</h2>
     <p class="roadmap-desc">${escapeHtml(track.description)}</p>
     ${deliverables ? `<ul class="roadmap-list">${deliverables}</ul>` : ''}
-    <button type="button" class="btn-primary" id="btn-back-sql">← Return to SQL Workbench</button>
+    <button type="button" class="btn-primary" id="btn-back-primary">← Return to 01 · ServiceNow Studio</button>
   `;
 
-  dom.roadmapPanel.querySelector('#btn-back-sql')?.addEventListener('click', () => {
-    state.activeTrack = 'sql';
+  dom.roadmapPanel.querySelector('#btn-back-primary')?.addEventListener('click', () => {
+    state.activeTrack = 'servicenow';
     renderTrackNav();
     renderActiveTrackView();
   });
@@ -802,6 +814,7 @@ async function boot() {
   initSubtleScramble();
   initOpticalCursor(dom.btnReticleToggle);
   renderTrackNav();
+  renderActiveTrackView();
   wireEditorEvents();
 
   schemaGraph = new SchemaConstellation({

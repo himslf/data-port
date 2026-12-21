@@ -4,8 +4,26 @@
  */
 export const PORTFOLIO_TRACKS = [
   {
-    id: 'sql',
+    id: 'servicenow',
     index: '01',
+    label: 'ServiceNow',
+    status: 'active',
+    tagline: 'CSA Exam Mental-Map, daily recall flashcards & scenario drills',
+    description:
+      'Interactive CSA exam prep studio built around tool-selection constraints, Business Rule / ACL / Coalesce execution orders, exact All-menu navigation trails, all 6 January 2026 blueprint domains with PDI drills, classic exam traps, 18 active-recall flashcards, and 18 graded scenario questions.'
+  },
+  {
+    id: 'excel',
+    index: '02',
+    label: 'Excel',
+    status: 'active',
+    tagline: 'Beginner Excel foundations through operational analysis',
+    description:
+      'A complete beginner curriculum covering workbook fundamentals, formulas, references, core functions, logic, lookups, text and dates, Tables, filters, validation, PivotTables, charts, and Power Query, ending with a LuxOptics operations workbook.'
+  },
+  {
+    id: 'sql',
+    index: '03',
     label: 'SQL',
     status: 'active',
     tagline: 'Interactive relational querying & retail operations analysis',
@@ -40,7 +58,7 @@ export const PORTFOLIO_TRACKS = [
   },
   {
     id: 'powerbi',
-    index: '02',
+    index: '04',
     label: 'Power BI',
     status: 'queued',
     tagline: 'Executive dashboards, DAX modeling & KPI storytelling',
@@ -51,24 +69,6 @@ export const PORTFOLIO_TRACKS = [
       'Inventory vs. physical count reconciliation scorecard',
       'Refund & margin leakage breakdown with documented DAX measures'
     ]
-  },
-  {
-    id: 'excel',
-    index: '03',
-    label: 'Excel',
-    status: 'active',
-    tagline: 'Beginner Excel foundations through operational analysis',
-    description:
-      'A complete beginner curriculum covering workbook fundamentals, formulas, references, core functions, logic, lookups, text and dates, Tables, filters, validation, PivotTables, charts, and Power Query, ending with a LuxOptics operations workbook.'
-  },
-  {
-    id: 'servicenow',
-    index: '04',
-    label: 'ServiceNow',
-    status: 'active',
-    tagline: 'CSA Exam Mental-Map, daily recall flashcards & scenario drills',
-    description:
-      'Interactive CSA exam prep studio built around tool-selection constraints, Business Rule / ACL / Coalesce execution orders, exact All-menu navigation trails, all 6 January 2026 blueprint domains with PDI drills, classic exam traps, 18 active-recall flashcards, and 18 graded scenario questions.'
   },
   {
     id: 'python',

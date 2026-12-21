@@ -3,7 +3,7 @@
  * All examples use fictional LuxOptics data. Formulas use English function names and comma separators.
  */
 export const EXCEL_CURRICULUM = {
-  eyebrow: 'MODULE 03 · EXCEL FOUNDATIONS',
+  eyebrow: 'MODULE 02 · EXCEL FOUNDATIONS',
   title: 'Excel, from first cell to useful analysis',
   intro: 'A complete beginner pathway for learning the spreadsheet skills used in operations, reporting, reconciliation, and entry-level analysis. Work through the lessons in order, then complete the LuxOptics workbook build.',
   stats: [

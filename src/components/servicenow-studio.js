@@ -1,6 +1,6 @@
 /**
  * Interactive ServiceNow CSA Exam Prep Studio
- * Renders the 6-tab Daily Recall & Mental-Map workbench inside Track 04 · ServiceNow.
+ * Renders the 6-tab Daily Recall & Mental-Map workbench inside Track 01 · ServiceNow.
  */
 
 const MASTERY_KEY = 'data-himslf-csa-mastery-v1';
@@ -630,7 +630,7 @@ export function renderServiceNowStudio({ container, curriculum, onBackToSql }) {
           <div class="curriculum-section-head"><span>OFFICIAL RESOURCES</span></div>
           ${officialLinks}
         </section>
-        <button type="button" class="btn-primary curriculum-back" id="btn-back-sql">← Return to SQL Workbench</button>
+        <button type="button" class="btn-primary curriculum-back" id="btn-back-sql">Open 03 · SQL Workbench →</button>
       </aside>`;
   }
 

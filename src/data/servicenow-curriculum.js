@@ -5,7 +5,7 @@
  * Educational companion, not a substitute for current ServiceNow University courses.
  */
 export const SERVICENOW_CURRICULUM = {
-  eyebrow: 'MODULE 04 · SERVICENOW CSA EXAM STUDIO',
+  eyebrow: 'MODULE 01 · SERVICENOW CSA EXAM STUDIO',
   title: 'CSA Exam Mental-Map & Prep Workbench',
   intro:
     'Built to be scanned once or twice a day and practiced hands-on in your Personal Developer Instance (PDI). Not a passive textbook—a structured mental-hook system designed to sharpen tool selection under constraints, lock in exact execution orders, anchor platform navigation trails, expose classic exam traps, and drill active recall.',

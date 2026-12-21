@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./src/styles/main.css?v=20261220-3" />
+  <link rel="stylesheet" href="./src/styles/main.css?v=20261220-4" />
 </head>
 <body>
   <!-- Quiet atmospheric frame around the workspace -->
@@ -45,14 +45,16 @@
           <button type="button" class="theme-btn" data-theme-choice="acid" data-cursor="THEME // ACID">Acid</button>
           <button type="button" class="theme-btn" data-theme-choice="ultraviolet" data-cursor="THEME // UV">UV</button>
           <button type="button" class="theme-btn" data-theme-choice="paper" data-cursor="THEME // PAPER">Paper</button>
+          <button type="button" class="theme-btn" data-theme-choice="ember" data-cursor="THEME // EMBER">Ember</button>
+          <button type="button" class="theme-btn" data-theme-choice="forest" data-cursor="THEME // FOREST">Forest</button>
         </div>
       </div>
     </div>
   </header>
 
   <main class="container main-shell">
-    <!-- ==================== ACTIVE TRACK: 01 // SQL ==================== -->
-    <section id="track-sql-view" class="track-view">
+    <!-- ==================== ACTIVE TRACK: 03 // SQL ==================== -->
+    <section id="track-sql-view" class="track-view" hidden>
       <!-- Compact, Calm Project Context Strip -->
       <div class="project-hero">
         <div class="project-hero-left">
@@ -241,8 +243,8 @@
       </section>
     </section>
 
-    <!-- ==================== QUEUED TRACKS ROADMAP VIEW ==================== -->
-    <section id="track-roadmap-view" class="track-view" hidden>
+    <!-- ==================== ACTIVE CURRICULUM & ROADMAP VIEW ==================== -->
+    <section id="track-roadmap-view" class="track-view">
       <div class="roadmap-panel" id="roadmap-panel"></div>
     </section>
   </main>
@@ -267,6 +269,6 @@
   </footer>
 
   <script src="./vendor/sql-wasm.js"></script>
-  <script type="module" src="./src/app.js?v=20261220-3"></script>
+  <script type="module" src="./src/app.js?v=20261220-4"></script>
 </body>
 </html>

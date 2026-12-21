@@ -4,10 +4,10 @@ Interactive learning and analytics portfolio by **HIMSLF**.
 
 ## Active learning tracks
 
-- **01 · SQL** — Interactive SQLite WASM workbench using the fictional LuxOptics retail dataset. Includes read queries, parameterized lessons, schema visualization, independent challenges, and a writable SQL lab.
-- **02 · Power BI** — Reserved for a future dashboard and DAX track; intentionally unchanged.
-- **03 · Excel** — Beginner curriculum covering workbook fundamentals, data types, formulas, cell references, essential functions, logic, lookups, text/date functions, Tables, sorting/filtering, conditional formatting, data validation, charts, PivotTables, Power Query, and a LuxOptics operations workbook capstone.
-- **04 · ServiceNow** — Interactive CSA Exam Mental-Map & Prep Workbench aligned to the January 2026 official mainline blueprint: 10 look-alike tool boundary pairs, execution/evaluation sequences (Business Rules, ACLs, Import Set Coalesce, Update Sets, REQ → RITM → SCTASK), exact `All > ...` navigation trails & shortcuts, all 6 weighted exam domains with 5-minute PDI drills, 10 classic exam traps, 18 active-recall flashcards with local progress tracking, and an 18-question graded CSA scenario quiz.
+- **01 · ServiceNow** — Interactive CSA Exam Mental-Map & Prep Workbench aligned to the January 2026 official mainline blueprint: 10 look-alike tool boundary pairs, execution/evaluation sequences (Business Rules, ACLs, Import Set Coalesce, Update Sets, REQ → RITM → SCTASK), exact `All > ...` navigation trails & shortcuts, all 6 weighted exam domains with 5-minute PDI drills, 10 classic exam traps, 18 active-recall flashcards with local progress tracking, and an 18-question graded CSA scenario quiz.
+- **02 · Excel** — Beginner curriculum covering workbook fundamentals, data types, formulas, cell references, essential functions, logic, lookups, text/date functions, Tables, sorting/filtering, conditional formatting, data validation, charts, PivotTables, Power Query, and a LuxOptics operations workbook capstone.
+- **03 · SQL** — Interactive SQLite WASM workbench using the fictional LuxOptics retail dataset. Includes read queries, parameterized lessons, schema visualization, independent challenges, and a writable SQL lab.
+- **04 · Power BI** — Reserved for a future dashboard and DAX track; intentionally unchanged.
 - **05 · Python** — Reserved for a future track; intentionally unchanged.
 
 ## Writable SQL sandbox
